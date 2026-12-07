@@ -1,0 +1,3824 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Marketing P&amp;L &amp; Funnel Takeaway Suite — Apex Pragmatika</title>
+
+  <meta name="description" content="Interactive Marketing P&L, One-Page Funnel, Media Mix, and 1st-Party Data Takeaway Builder by Surya Narayanan — Apex Pragmatika." />
+
+
+
+  <!-- Google Fonts: Space Grotesk (700), Inter (400, 500, 600), JetBrains Mono (500) -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2" rel="stylesheet" />
+
+
+
+  <!-- Tailwind CSS -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+
+    tailwind.config = {
+
+      theme: {
+
+        extend: {
+
+          colors: {
+
+            obsidian: '#121216',
+
+            slateCard: '#1C1C24',
+
+            slateBorder: '#2A2A35',
+
+            solarAmber: '#FBBF24',
+
+            warmGold: '#F59E0B',
+
+            offWhite: '#F4F4F6',
+
+            coolGray: '#9CA3AF'
+
+          },
+
+          fontFamily: {
+
+            display: ['"Space Grotesk"', 'sans-serif'],
+
+            sans: ['Inter', 'sans-serif'],
+
+            mono: ['"JetBrains Mono"', 'monospace']
+
+          }
+
+        }
+
+      }
+
+    };
+
+  </script>
+
+
+
+  <!-- html2pdf.js for 100% client-side branded PDF export on GitHub Pages -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+
+
+  <style>
+
+    :root {
+
+      --bg-obsidian: #121216;
+
+      --bg-card: #1C1C24;
+
+      --border-subtle: #2A2A35;
+
+      --accent-amber: #FBBF24;
+
+      --accent-gold: #F59E0B;
+
+      --text-white: #FFFFFF;
+
+      --text-body: #F4F4F6;
+
+      --text-muted: #9CA3AF;
+
+    }
+
+
+
+    * {
+
+      box-sizing: border-box;
+
+    }
+
+
+
+    body {
+
+      background-color: var(--bg-obsidian);
+
+      color: var(--text-body);
+
+      font-family: 'Inter', sans-serif;
+
+      margin: 0;
+
+      padding: 0;
+
+      overflow-x: hidden;
+
+      -webkit-font-smoothing: antialiased;
+
+    }
+
+
+
+    h1, h2, h3, h4, .font-display {
+
+      font-family: 'Space Grotesk', sans-serif;
+
+      color: var(--text-white);
+
+    }
+
+
+
+    .font-mono-tag {
+
+      font-family: 'JetBrains Mono', monospace;
+
+      font-weight: 500;
+
+    }
+
+
+
+    /* Custom Inputs on Obsidian / Midnight Slate */
+
+    .ap-input, .ap-select, .ap-textarea {
+
+      background-color: #121216;
+
+      border: 1px solid #2A2A35;
+
+      color: #FFFFFF;
+
+      border-radius: 0.5rem;
+
+      padding: 0.7rem 0.85rem;
+
+      font-size: 0.92rem;
+
+      min-height: 44px;
+
+      width: 100%;
+
+      min-width: 0;
+
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    }
+
+
+
+    .ap-input:focus, .ap-select:focus, .ap-textarea:focus {
+
+      outline: none;
+
+      border-color: #FBBF24;
+
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25);
+
+    }
+
+
+
+    /* WCAG 2.1 AA Visible Focus Ring across all interactive elements */
+
+    :focus-visible {
+
+      outline: 2px solid #FBBF24 !important;
+
+      outline-offset: 2px !important;
+
+    }
+
+
+
+    /* Skip to Main Content Link */
+
+    .skip-link {
+
+      position: absolute;
+
+      top: -100px;
+
+      left: 1rem;
+
+      z-index: 100;
+
+      background-color: #FBBF24;
+
+      color: #121216;
+
+      font-weight: 700;
+
+      font-size: 0.875rem;
+
+      padding: 0.75rem 1.25rem;
+
+      border-radius: 0.5rem;
+
+      text-decoration: none;
+
+      transition: top 0.15s ease;
+
+    }
+
+    .skip-link:focus {
+
+      top: 1rem;
+
+    }
+
+
+
+    .ap-input::placeholder, .ap-textarea::placeholder {
+
+      color: #9CA3AF;
+
+      opacity: 0.75;
+
+    }
+
+
+
+    /* Range Slider Styling (Solar Amber & Warm Gold) — 44px touch zone */
+
+    input[type="range"].ap-slider {
+
+      -webkit-appearance: none;
+
+      appearance: none;
+
+      width: 100%;
+
+      min-height: 44px;
+
+      background: transparent;
+
+      cursor: pointer;
+
+    }
+
+
+
+    input[type="range"].ap-slider::-webkit-slider-runnable-track {
+
+      height: 8px;
+
+      background: #2A2A35;
+
+      border-radius: 999px;
+
+    }
+
+
+
+    input[type="range"].ap-slider::-moz-range-track {
+
+      height: 8px;
+
+      background: #2A2A35;
+
+      border-radius: 999px;
+
+    }
+
+
+
+    input[type="range"].ap-slider::-webkit-slider-thumb {
+
+      -webkit-appearance: none;
+
+      appearance: none;
+
+      width: 26px;
+
+      height: 26px;
+
+      margin-top: -9px;
+
+      border-radius: 50%;
+
+      background: #FBBF24;
+
+      border: 3px solid #121216;
+
+      cursor: pointer;
+
+      box-shadow: 0 0 0 2px #F59E0B;
+
+    }
+
+
+
+    input[type="range"].ap-slider::-moz-range-thumb {
+
+      width: 26px;
+
+      height: 26px;
+
+      border-radius: 50%;
+
+      background: #FBBF24;
+
+      border: 3px solid #121216;
+
+      cursor: pointer;
+
+      box-shadow: 0 0 0 2px #F59E0B;
+
+    }
+
+
+
+    /* Custom Checkbox — Accessible 22px target inside >=44px row */
+
+    .ap-checkbox {
+
+      accent-color: #FBBF24;
+
+      width: 1.25rem;
+
+      height: 1.25rem;
+
+      min-width: 1.25rem;
+
+      cursor: pointer;
+
+      border-radius: 0.25rem;
+
+    }
+
+
+
+    /* Horizontal Scrollbar Suppression & Scroll-Snap for Mobile Tabs */
+
+    .no-scrollbar::-webkit-scrollbar {
+
+      display: none;
+
+    }
+
+    .no-scrollbar {
+
+      -ms-overflow-style: none;
+
+      scrollbar-width: none;
+
+      scroll-snap-type: x mandatory;
+
+    }
+
+    .snap-tab {
+
+      scroll-snap-align: start;
+
+    }
+
+
+
+    /* Grid/Flex Overflow Prevention */
+
+    .grid > *, .flex > * {
+
+      min-width: 0;
+
+    }
+
+    .break-safe {
+
+      overflow-wrap: break-word;
+
+      word-break: break-word;
+
+    }
+
+
+
+    /* Reduced Motion Support */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *, *::before, *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+
+      }
+
+    }
+
+
+
+    /* Subtle scrollbar */
+
+    ::-webkit-scrollbar {
+
+      width: 8px;
+
+      height: 8px;
+
+    }
+
+    ::-webkit-scrollbar-track {
+
+      background: #121216;
+
+    }
+
+    ::-webkit-scrollbar-thumb {
+
+      background: #2A2A35;
+
+      border-radius: 4px;
+
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+
+      background: #F59E0B;
+
+    }
+
+
+
+    /* PDF Page-Break Protection */
+
+    .pdf-card-guard {
+
+      break-inside: avoid;
+
+      page-break-inside: avoid;
+
+    }
+
+
+
+    /* Print Stylesheet Fallback */
+
+    @media print {
+
+      body {
+
+        background-color: #121216 !important;
+
+        color: #F4F4F6 !important;
+
+        -webkit-print-color-adjust: exact !important;
+
+        print-color-adjust: exact !important;
+
+      }
+
+      #app-shell, #mobile-sticky-bar, #toast-box, #reset-modal {
+
+        display: none !important;
+
+      }
+
+      #pdf-render-wrapper {
+
+        display: block !important;
+
+        position: static !important;
+
+        left: 0 !important;
+
+        top: 0 !important;
+
+        width: 100% !important;
+
+        z-index: 1 !important;
+
+      }
+
+      #pdf-document {
+
+        width: 100% !important;
+
+        padding: 16px !important;
+
+      }
+
+    }
+
+  </style>
+
+<link rel="canonical" href="https://www.apexpragmatika.com/free-marketing-tools/funnel-takeaway-suite/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Apex Pragmatika" />
+<meta property="og:title" content="Marketing P&amp;L &amp; Funnel Takeaway Suite — Apex Pragmatika" />
+<meta property="og:description" content="Interactive Marketing P&amp;L, One-Page Funnel, Media Mix, and 1st-Party Data Takeaway Builder." />
+<meta property="og:url" content="https://www.apexpragmatika.com/free-marketing-tools/funnel-takeaway-suite/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Apex Pragmatika \u2014 Marketing P&L & Funnel Takeaway Suite",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "url": "https://www.apexpragmatika.com/free-marketing-tools/funnel-takeaway-suite/",
+      "description": "Interactive Marketing P&L, One-Page Funnel, Media Mix, and 1st-Party Data Takeaway Builder by Surya Narayanan \u2014 Apex Pragmatika."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Apex Pragmatika",
+          "item": "https://www.apexpragmatika.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free Marketing Tools",
+          "item": "https://www.apexpragmatika.com/free-marketing-tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Marketing P&L & Funnel Takeaway Suite",
+          "item": "https://www.apexpragmatika.com/free-marketing-tools/funnel-takeaway-suite/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between pb-20 lg:pb-0 selection:bg-solarAmber selection:text-obsidian">
+<div style="background:#121216;border-bottom:1px solid rgba(251,191,36,0.2);padding:10px 16px;font-family:Inter,-apple-system,sans-serif;font-size:0.85rem;"><a href="/free-marketing-tools/" style="color:#FBBF24;text-decoration:none;">← All free tools</a><span style="color:#A6AEBC;"> &nbsp;·&nbsp; </span><a href="/" style="color:#E2E5EC;text-decoration:none;">Apex Pragmatika</a></div>
+
+
+
+
+  <!-- WCAG 2.1 AA SKIP LINK -->
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+
+
+  <!-- MAIN INTERACTIVE WEB APPLICATION -->
+
+  <div id="app-shell" class="w-full">
+
+
+
+    <!-- TOP ADVISOR & BRAND HEADER (Clear space >= cap-height of 'A' enforced via generous padding) -->
+
+    <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-slateBorder">
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+
+
+
+          <!-- Brand Mark & Wordmark Lockup -->
+
+          <div class="flex items-center justify-between gap-2">
+
+            <a href="https://www.apexpragmatika.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 sm:gap-3.5 p-1.5 min-h-[44px] rounded-lg group" aria-label="Apex Pragmatika Home — www.apexpragmatika.com">
+
+              <!-- Custom Geometric Upward-Trajectory & Peak-Margin Emblem -->
+
+              <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0" aria-hidden="true">
+
+                <rect x="1.5" y="1.5" width="41" height="41" rx="8" fill="#1C1C24" stroke="#2A2A35" stroke-width="1.5"/>
+
+                <!-- Structural Grid Baselines -->
+
+                <line x1="9" y1="33" x2="35" y2="33" stroke="#2A2A35" stroke-width="1.5" stroke-linecap="round"/>
+
+                <line x1="9" y1="11" x2="9" y2="33" stroke="#2A2A35" stroke-width="1.5" stroke-linecap="round"/>
+
+                <!-- Margin Floor Curve (Warm Gold) -->
+
+                <path d="M10 30L18 25L25 27L34 18" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2"/>
+
+                <!-- Compounding Peak-Margin Trajectory (Solar Amber) -->
+
+                <path d="M10 29L18 21L24 23L34 11" stroke="#FBBF24" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Apex Node -->
+
+                <polygon points="34,11 28,11 34,17" fill="#FBBF24"/>
+
+                <circle cx="18" cy="21" r="2.2" fill="#121216" stroke="#FBBF24" stroke-width="1.75"/>
+
+              </svg>
+
+
+
+              <div class="min-w-0">
+
+                <div class="font-display text-base sm:text-xl font-bold tracking-[0.14em] text-white leading-none truncate">
+
+                  APEX PRAGMATIKA
+
+                </div>
+
+                <div class="font-mono-tag text-[10px] sm:text-[11px] tracking-[0.06em] text-solarAmber uppercase mt-1 leading-snug">
+
+                  Fractional CMO Advisory &amp; Marketing P&amp;L Engineering
+
+                </div>
+
+              </div>
+
+            </a>
+
+
+
+            <!-- Mobile Quick PDF Export (44px+ touch target) -->
+
+            <button type="button" onclick="exportBrandedPDF()" aria-label="Download Branded PDF Takeaway" class="lg:hidden inline-flex items-center justify-center gap-1.5 bg-solarAmber hover:bg-warmGold text-obsidian font-semibold text-xs px-3.5 min-h-[44px] min-w-[44px] rounded-lg transition shadow-sm shrink-0">
+
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+
+              <span>PDF</span>
+
+            </button>
+
+          </div>
+
+
+
+          <!-- Advisor Credentials & Primary Action CTAs -->
+
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
+
+            <div class="hidden sm:flex items-center gap-2 bg-slateCard border border-slateBorder px-3 min-h-[44px] rounded-lg">
+
+              <span class="w-2 h-2 rounded-full bg-solarAmber" aria-hidden="true"></span>
+
+              <span class="text-white font-medium">Surya Narayanan</span>
+
+              <span class="text-coolGray" aria-hidden="true">|</span>
+
+              <a href="https://www.linkedin.com/in/nsuryanarayanan/" target="_blank" rel="noopener noreferrer" class="text-coolGray hover:text-solarAmber py-2 px-1 transition" aria-label="Surya Narayanan on LinkedIn">LinkedIn</a>
+
+              <span class="text-coolGray" aria-hidden="true">·</span>
+
+              <a href="https://www.apexpragmatika.com/" target="_blank" rel="noopener noreferrer" class="text-coolGray hover:text-solarAmber py-2 px-1 transition" aria-label="Apex Pragmatika Website — www.apexpragmatika.com">www.apexpragmatika.com</a>
+
+            </div>
+
+
+
+            <a href="https://cal.com/surya-narayanan-vrchasv/30min" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-slateCard hover:bg-[#252530] text-solarAmber border border-solarAmber/50 font-medium px-3.5 min-h-[44px] rounded-lg transition" aria-label="Book a 30-Minute 1st-Party Data and P&L Audit">
+
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+
+              <span>Book 30-Min 1st-Party Data &amp; P&amp;L Audit</span>
+
+            </a>
+
+
+
+            <button type="button" id="export-pdf-btn" onclick="exportBrandedPDF()" class="hidden lg:inline-flex items-center gap-2 bg-solarAmber hover:bg-warmGold text-obsidian font-semibold px-4 min-h-[44px] rounded-lg transition cursor-pointer shadow-sm">
+
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+
+              <span>Download Branded PDF Takeaway</span>
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+
+    <!-- WORKSHOP CONTEXT HERO BANNER -->
+
+    <section aria-labelledby="hero-heading" class="border-b border-slateBorder bg-gradient-to-b from-slateCard/60 to-obsidian">
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+
+          <div class="max-w-3xl">
+
+            <div class="inline-flex flex-wrap items-center gap-2 font-mono-tag text-xs uppercase tracking-wider text-solarAmber bg-slateCard border border-slateBorder px-3 py-1 rounded-md mb-3">
+
+              <span>Ubuntu Consortium Workshop Takeaway</span>
+
+              <span class="text-coolGray" aria-hidden="true">·</span>
+
+              <span class="text-offWhite">Build · Operate · Transfer</span>
+
+            </div>
+
+            <h1 id="hero-heading" class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight break-safe">
+
+              Marketing P&amp;L &amp; First-Party Growth Playbook
+
+            </h1>
+
+            <p class="text-offWhite/90 text-sm sm:text-base mt-3 leading-relaxed">
+
+              Built for profit-disciplined founders who play multi-decade compounding games. Map your single-page funnel, size your <span class="text-solarAmber font-medium">₹0–₹2,000/month</span> media mix, systematize your 1st-party customer data, and export your bespoke playbook as an executive PDF.
+
+            </p>
+
+          </div>
+
+
+
+          <!-- Progress & Local Persistence Controls (All >=44px touch targets) -->
+
+          <div class="flex flex-wrap items-center gap-2 bg-slateCard border border-slateBorder p-2.5 sm:p-3 rounded-xl shrink-0">
+
+            <div class="px-2">
+
+              <div class="font-mono-tag text-[10px] uppercase tracking-wider text-coolGray">Auto-Save Status</div>
+
+              <div id="save-status" role="status" aria-live="polite" class="text-xs font-medium text-solarAmber flex items-center gap-1.5 mt-0.5">
+
+                <span class="w-1.5 h-1.5 rounded-full bg-solarAmber" aria-hidden="true"></span>
+
+                <span>Saved in Browser</span>
+
+              </div>
+
+            </div>
+
+            <div class="hidden sm:block h-7 w-[1px] bg-slateBorder" aria-hidden="true"></div>
+
+            <button type="button" onclick="exportJSON()" class="text-xs font-medium text-offWhite hover:text-solarAmber bg-obsidian border border-slateBorder px-3 min-h-[44px] rounded-lg transition" title="Export backup file">
+
+              Backup JSON
+
+            </button>
+
+            <label for="json-restore-input" class="inline-flex items-center text-xs font-medium text-offWhite hover:text-solarAmber bg-obsidian border border-slateBorder px-3 min-h-[44px] rounded-lg transition cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-solarAmber" title="Restore backup file">
+
+              <span>Restore</span>
+
+              <input id="json-restore-input" type="file" accept=".json" onchange="importJSON(event)" class="sr-only" />
+
+            </label>
+
+            <button type="button" onclick="confirmResetModal()" class="text-xs font-medium text-coolGray hover:text-white px-3 min-h-[44px] rounded-lg transition" title="Reset to workshop defaults">
+
+              Reset Workspace
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- FOUNDER & BUSINESS IDENTITY BAR (Feeds all 4 tabs + PDF Cover) -->
+
+        <div class="mt-7 bg-slateCard border border-slateBorder rounded-xl p-4 sm:p-5">
+
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+
+            <span class="font-mono-tag text-xs uppercase tracking-wider text-solarAmber">00 // Founder &amp; Unit-Economics Profile</span>
+
+            <span class="font-mono-tag text-xs text-coolGray">Feeds Live Into PDF Header</span>
+
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+            <div>
+
+              <label class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1.5" for="founderName">Founder Name</label>
+
+              <input id="founderName" type="text" class="ap-input" placeholder="e.g., Ananya Rao" oninput="updateState('founderName', this.value)" />
+
+            </div>
+
+            <div>
+
+              <label class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1.5" for="businessName">Enterprise / Brand Name</label>
+
+              <input id="businessName" type="text" class="ap-input" placeholder="e.g., Deccan Millet Kitchen" oninput="updateState('businessName', this.value)" />
+
+            </div>
+
+            <div>
+
+              <label class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1.5" for="segmentSelect">Business Segment</label>
+
+              <select id="segmentSelect" class="ap-select" onchange="handleSegmentChange(this.value)">
+
+                <option value="Food & Millets">Food &amp; Millets (Taste &amp; Health)</option>
+
+                <option value="Fashion & Handloom">Fashion &amp; Handloom (Fit &amp; Confidence)</option>
+
+                <option value="Handicrafts & Gifting">Handicrafts &amp; Gifting (Craft &amp; Giftability)</option>
+
+                <option value="Wellness & Beauty">Wellness &amp; Beauty (Safety &amp; Results)</option>
+
+                <option value="Services">Services &amp; Consulting (Credibility &amp; Rate)</option>
+
+              </select>
+
+            </div>
+
+            <div>
+
+              <label class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1.5" for="cityLocation">City / Market Focus</label>
+
+              <input id="cityLocation" type="text" class="ap-input" placeholder="e.g., Bengaluru & Karnataka" oninput="updateState('cityLocation', this.value)" />
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- STICKY WAI-ARIA NAVIGATION TABS (Scrollable snap on mobile, 4-col grid on md+) -->
+
+    <nav aria-label="Takeaway Modules" class="sticky top-[71px] lg:top-[75px] z-30 bg-obsidian/95 backdrop-blur-md border-b border-slateBorder">
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex md:grid md:grid-cols-4 overflow-x-auto no-scrollbar gap-2 py-2.5 sm:py-3" role="tablist" aria-label="Marketing P&L Playbook Modules">
+
+          <button type="button" onclick="switchTab(1)" onkeydown="handleTabKeydown(event, 1)" id="tab-btn-1" role="tab" aria-selected="true" aria-controls="tab-panel-1" tabindex="0" class="tab-btn snap-tab whitespace-nowrap px-3.5 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-solarAmber text-obsidian">
+
+            <span class="font-mono-tag text-xs">01</span>
+
+            <span>One-Page Funnel &amp; Offer</span>
+
+          </button>
+
+          <button type="button" onclick="switchTab(2)" onkeydown="handleTabKeydown(event, 2)" id="tab-btn-2" role="tab" aria-selected="false" aria-controls="tab-panel-2" tabindex="-1" class="tab-btn snap-tab whitespace-nowrap px-3.5 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 bg-slateCard text-offWhite hover:text-solarAmber border border-slateBorder">
+
+            <span class="font-mono-tag text-xs">02</span>
+
+            <span>₹0–₹2k Media Mix &amp; Batcher</span>
+
+          </button>
+
+          <button type="button" onclick="switchTab(3)" onkeydown="handleTabKeydown(event, 3)" id="tab-btn-3" role="tab" aria-selected="false" aria-controls="tab-panel-3" tabindex="-1" class="tab-btn snap-tab whitespace-nowrap px-3.5 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 bg-slateCard text-offWhite hover:text-solarAmber border border-slateBorder">
+
+            <span class="font-mono-tag text-xs">03</span>
+
+            <span>1st-Party Data &amp; Segments</span>
+
+          </button>
+
+          <button type="button" onclick="switchTab(4)" onkeydown="handleTabKeydown(event, 4)" id="tab-btn-4" role="tab" aria-selected="false" aria-controls="tab-panel-4" tabindex="-1" class="tab-btn snap-tab whitespace-nowrap px-3.5 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 bg-slateCard text-offWhite hover:text-solarAmber border border-slateBorder">
+
+            <span class="font-mono-tag text-xs">04</span>
+
+            <span>90-Day Playbook &amp; Audit</span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+
+
+    <!-- MAIN WORKSPACE CONTAINER -->
+
+    <main id="main-content" tabindex="-1" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 focus:outline-none">
+
+
+
+      <!-- ===================================================================== -->
+
+      <!-- TAB 1: ONE-PAGE FUNNEL & SINGLE OFFER BUILDER                         -->
+
+      <!-- ===================================================================== -->
+
+      <section id="tab-panel-1" role="tabpanel" aria-labelledby="tab-btn-1" class="tab-panel space-y-6">
+
+        <!-- Section Header + Preset Action -->
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slateCard border border-slateBorder p-5 rounded-xl">
+
+          <div>
+
+            <div class="font-mono-tag text-xs uppercase tracking-wider text-solarAmber">Part 1 &amp; Part 4 // Structural Journey Mapping</div>
+
+            <h2 class="text-xl sm:text-2xl font-bold mt-1">The One-Page Funnel &amp; Single Offer Builder</h2>
+
+            <p class="text-sm text-coolGray mt-1">One clear call-to-action per channel. Mix up TOFU, MOFU, and BOFU messages and the funnel leaks margin.</p>
+
+          </div>
+
+          <button type="button" onclick="applySegmentPreset(true)" class="inline-flex items-center justify-center gap-2 bg-obsidian hover:bg-[#22222B] text-solarAmber border border-solarAmber/50 text-xs font-medium px-4 min-h-[44px] rounded-lg transition shrink-0">
+
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+
+            <span>Load Segment Preset Examples</span>
+
+          </button>
+
+        </div>
+
+
+
+        <!-- The Single Offer Principle Card -->
+
+        <div class="bg-slateCard border border-solarAmber/40 rounded-xl p-5 sm:p-6">
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+
+            <label for="singleOffer" class="font-display text-lg font-bold text-white flex flex-wrap items-center gap-2">
+
+              <span class="px-2 py-0.5 text-xs font-mono-tag bg-solarAmber text-obsidian rounded">CORE RULE</span>
+
+              <span>The Single Offer (In One Plain-Spoken Sentence)</span>
+
+            </label>
+
+            <span id="segmentAnchorBadge" class="font-mono-tag text-xs text-warmGold">Value Anchor: Taste &amp; Health</span>
+
+          </div>
+
+          <p class="text-xs text-coolGray mb-3">Not three offers. One flagship entry offer with high repeat potential and clear unit margin.</p>
+
+          <input id="singleOffer" type="text" class="ap-input text-base font-medium" placeholder="e.g., Cold-pressed millet breakfast starter box (3 packs) delivered in 48 hours for ₹499." oninput="updateState('singleOffer', this.value)" />
+
+        </div>
+
+
+
+        <!-- 3-Column Structural Funnel Cards (TOFU -> MOFU -> BOFU) -->
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+
+
+          <!-- TOFU CARD -->
+
+          <div class="bg-slateCard border border-slateBorder rounded-xl p-5 flex flex-col justify-between">
+
+            <div>
+
+              <div class="flex items-center justify-between gap-2 border-b border-slateBorder pb-3 mb-4">
+
+                <div>
+
+                  <span class="font-mono-tag text-xs text-solarAmber uppercase">Stage 01 // TOFU</span>
+
+                  <h3 class="text-lg font-bold text-white mt-0.5">Awareness · Stop the Scroll</h3>
+
+                </div>
+
+                <span class="font-mono-tag text-[11px] bg-obsidian border border-slateBorder text-coolGray px-2.5 py-1 rounded shrink-0">Owned + Paid</span>
+
+              </div>
+
+              <p class="text-xs text-coolGray italic mb-4">Customer mindset: “I did not know this existed.”</p>
+
+
+
+              <div class="space-y-3.5">
+
+                <div>
+
+                  <label for="tofuChannel" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">Primary Discovery Channel</label>
+
+                  <input id="tofuChannel" type="text" class="ap-input" placeholder="e.g., Instagram Reels + Local WhatsApp Groups" oninput="updateState('tofuChannel', this.value)" />
+
+                </div>
+
+                <div>
+
+                  <label for="tofuMessage" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">Hook / Scroll-Stopping Message</label>
+
+                  <textarea id="tofuMessage" rows="3" class="ap-textarea" placeholder="What specific problem or sensory hook earns 3 seconds of attention?" oninput="updateState('tofuMessage', this.value)"></textarea>
+
+                </div>
+
+                <div>
+
+                  <label for="tofuAction" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">TOFU Micro-Action</label>
+
+                  <input id="tofuAction" type="text" class="ap-input" placeholder="e.g., Save reel or click bio link for starter guide" oninput="updateState('tofuAction', this.value)" />
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slateBorder flex items-center justify-between text-[11px] font-mono-tag text-coolGray">
+
+              <span>JOB: ATTENTION</span>
+
+              <span class="text-solarAmber">NO HARD SELLING</span>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- MOFU CARD -->
+
+          <div class="bg-slateCard border border-slateBorder rounded-xl p-5 flex flex-col justify-between">
+
+            <div>
+
+              <div class="flex items-center justify-between gap-2 border-b border-slateBorder pb-3 mb-4">
+
+                <div>
+
+                  <span class="font-mono-tag text-xs text-solarAmber uppercase">Stage 02 // MOFU</span>
+
+                  <h3 class="text-lg font-bold text-white mt-0.5">Trust · Show Your Proof</h3>
+
+                </div>
+
+                <span class="font-mono-tag text-[11px] bg-obsidian border border-slateBorder text-coolGray px-2.5 py-1 rounded shrink-0">Owned + Earned</span>
+
+              </div>
+
+              <p class="text-xs text-coolGray italic mb-4">Customer mindset: “Is this right and safe for me?”</p>
+
+
+
+              <div class="space-y-3.5">
+
+                <div>
+
+                  <label for="mofuChannel" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">Nurture Channel</label>
+
+                  <input id="mofuChannel" type="text" class="ap-input" placeholder="e.g., WhatsApp Business Catalog + Highlights" oninput="updateState('mofuChannel', this.value)" />
+
+                </div>
+
+                <div>
+
+                  <label for="mofuMessage" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">Proof Asset &amp; Credibility</label>
+
+                  <textarea id="mofuMessage" rows="3" class="ap-textarea" placeholder="e.g., Customer video reviews, FSSAI/lab test, making-of process" oninput="updateState('mofuMessage', this.value)"></textarea>
+
+                </div>
+
+                <div>
+
+                  <label for="mofuAction" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">1st-Party Signal Captured</label>
+
+                  <input id="mofuAction" type="text" class="ap-input" placeholder="e.g., Name + WhatsApp opt-in + dietary/size preference" oninput="updateState('mofuAction', this.value)" />
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slateBorder flex items-center justify-between text-[11px] font-mono-tag text-coolGray">
+
+              <span>JOB: TRUST &amp; PROOF</span>
+
+              <span class="text-solarAmber">FIX THE FOLLOW-UP LEAK</span>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- BOFU CARD -->
+
+          <div class="bg-slateCard border border-slateBorder rounded-xl p-5 flex flex-col justify-between">
+
+            <div>
+
+              <div class="flex items-center justify-between gap-2 border-b border-slateBorder pb-3 mb-4">
+
+                <div>
+
+                  <span class="font-mono-tag text-xs text-solarAmber uppercase">Stage 03 // BOFU</span>
+
+                  <h3 class="text-lg font-bold text-white mt-0.5">Action · Make the Ask</h3>
+
+                </div>
+
+                <span class="font-mono-tag text-[11px] bg-obsidian border border-slateBorder text-coolGray px-2.5 py-1 rounded shrink-0">Owned Engine</span>
+
+              </div>
+
+              <p class="text-xs text-coolGray italic mb-4">Customer mindset: “I am convinced — let me take the step.”</p>
+
+
+
+              <div class="space-y-3.5">
+
+                <div>
+
+                  <label for="bofuChannel" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">Conversion Landing / Checkout</label>
+
+                  <input id="bofuChannel" type="text" class="ap-input" placeholder="e.g., Direct WhatsApp Order Link / UPI Page" oninput="updateState('bofuChannel', this.value)" />
+
+                </div>
+
+                <div>
+
+                  <label for="bofuMessage" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">Single Clear Ask &amp; Risk Reversal</label>
+
+                  <textarea id="bofuMessage" rows="3" class="ap-textarea" placeholder="e.g., Order starter pack today; free shipping on first box" oninput="updateState('bofuMessage', this.value)"></textarea>
+
+                </div>
+
+                <div>
+
+                  <label for="bofuAction" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">Post-Purchase Retention Trigger</label>
+
+                  <input id="bofuAction" type="text" class="ap-input" placeholder="e.g., Day-14 usage check-in + Day-25 reorder nudge" oninput="updateState('bofuAction', this.value)" />
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slateBorder flex items-center justify-between text-[11px] font-mono-tag text-coolGray">
+
+              <span>JOB: CONVERSION</span>
+
+              <span class="text-solarAmber">1 OFFER · 1 ASK</span>
+
+            </div>
+
+          </div>
+
+
+
+        </div>
+
+      </section>
+
+
+
+      <!-- ===================================================================== -->
+
+      <!-- TAB 2: RS 0 - RS 2,000 MEDIA MIX & 24-MINUTE CONTENT BATCHER          -->
+
+      <!-- ===================================================================== -->
+
+      <section id="tab-panel-2" role="tabpanel" aria-labelledby="tab-btn-2" hidden class="tab-panel hidden space-y-6">
+
+        <div class="bg-slateCard border border-slateBorder p-5 rounded-xl">
+
+          <div class="font-mono-tag text-xs uppercase tracking-wider text-solarAmber">Part 1 &amp; Part 2 // Capital Discipline &amp; Owned Engine</div>
+
+          <h2 class="text-xl sm:text-2xl font-bold mt-1">₹0–₹2,000 Media Mix Calculator &amp; Weekly Content Batcher</h2>
+
+          <p class="text-sm text-coolGray mt-1">Paid ads buy time, not foundations. Allocate 60% Owned, 25% Earned, and 15% Paid—only on your proven offer.</p>
+
+        </div>
+
+
+
+        <!-- Media Mix Interactive Calculator -->
+
+        <div class="bg-slateCard border border-slateBorder rounded-xl p-5 sm:p-6 space-y-6">
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slateBorder pb-5">
+
+            <div>
+
+              <label for="monthlyBudget" class="font-mono-tag text-xs uppercase text-coolGray block">Monthly Marketing Budget Slider</label>
+
+              <div class="flex flex-wrap items-baseline gap-3 mt-1">
+
+                <span id="budgetDisplay" class="font-display text-3xl sm:text-4xl font-bold text-solarAmber">₹2,000</span>
+
+                <span class="font-mono-tag text-xs text-coolGray">/ month (Workshop Benchmark: ₹0–₹2,000)</span>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="w-full md:w-1/2 space-y-1">
+
+              <div class="flex justify-between font-mono-tag text-[11px] sm:text-xs text-coolGray" aria-hidden="true">
+
+                <span>₹0 (Bootstrapped)</span>
+
+                <span>₹2,000 (Target)</span>
+
+                <span>₹10,000 (Scale)</span>
+
+              </div>
+
+              <input id="monthlyBudget" type="range" min="0" max="10000" step="250" value="2000" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="2000" aria-valuetext="₹2,000 per month: ₹1,200 Owned, ₹500 Earned, ₹300 Paid" class="ap-slider" oninput="updateBudget(this.value)" />
+
+            </div>
+
+          </div>
+
+
+
+          <!-- Live Screen-Reader Summary of Budget Split -->
+
+          <div id="budget-live-summary" role="status" aria-live="polite" class="sr-only">
+
+            Monthly budget ₹2,000 allocated as ₹1,200 Owned, ₹500 Earned, and ₹300 Paid.
+
+          </div>
+
+
+
+          <!-- 3-Column Budget Split Cards (60% / 25% / 15%) -->
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+            <!-- Owned 60% -->
+
+            <div class="bg-obsidian border border-slateBorder rounded-xl p-5">
+
+              <div class="flex items-center justify-between gap-2">
+
+                <span class="font-mono-tag text-xs uppercase text-solarAmber">Owned Media · 60%</span>
+
+                <span id="ownedAmount" class="font-display text-2xl font-bold text-white">₹1,200</span>
+
+              </div>
+
+              <p class="text-xs text-coolGray mt-2 leading-relaxed">
+
+                Your website, Instagram shopfloor, WhatsApp Business, and email list. You own the audience and the 1st-party data.
+
+              </p>
+
+              <div class="mt-3 pt-3 border-t border-slateBorder">
+
+                <label for="ownedAction" class="block font-mono-tag text-[10px] uppercase text-coolGray mb-1">Your Owned Allocation Action</label>
+
+                <input id="ownedAction" type="text" class="ap-input text-xs" placeholder="e.g., Canva/CapCut + WhatsApp catalog setup" oninput="updateState('ownedAction', this.value)" />
+
+              </div>
+
+            </div>
+
+
+
+            <!-- Earned 25% -->
+
+            <div class="bg-obsidian border border-slateBorder rounded-xl p-5">
+
+              <div class="flex items-center justify-between gap-2">
+
+                <span class="font-mono-tag text-xs uppercase text-warmGold">Earned Media · 25%</span>
+
+                <span id="earnedAmount" class="font-display text-2xl font-bold text-white">₹500</span>
+
+              </div>
+
+              <p class="text-xs text-coolGray mt-2 leading-relaxed">
+
+                Reviews, customer UGC, micro-influencer seeding, and word-of-mouth referrals. Pays forward what you build in owned media.
+
+              </p>
+
+              <div class="mt-3 pt-3 border-t border-slateBorder">
+
+                <label for="earnedAction" class="block font-mono-tag text-[10px] uppercase text-coolGray mb-1">Your Earned Allocation Action</label>
+
+                <input id="earnedAction" type="text" class="ap-input text-xs" placeholder="e.g., 2 sample packs for local community reviewers" oninput="updateState('earnedAction', this.value)" />
+
+              </div>
+
+            </div>
+
+
+
+            <!-- Paid 15% -->
+
+            <div class="bg-obsidian border border-slateBorder rounded-xl p-5">
+
+              <div class="flex items-center justify-between gap-2">
+
+                <span class="font-mono-tag text-xs uppercase text-offWhite">Paid Media · 15%</span>
+
+                <span id="paidAmount" class="font-display text-2xl font-bold text-white">₹300</span>
+
+              </div>
+
+              <p class="text-xs text-coolGray mt-2 leading-relaxed">
+
+                Click-to-WhatsApp or local Instagram boost—spent <strong class="text-white">strictly on your single best-converting offer</strong>.
+
+              </p>
+
+              <div class="mt-3 pt-3 border-t border-slateBorder">
+
+                <label for="paidAction" class="block font-mono-tag text-[10px] uppercase text-coolGray mb-1">Your Paid Test Guardrail</label>
+
+                <input id="paidAction" type="text" class="ap-input text-xs" placeholder="e.g., ₹100/day x 3 days Click-to-WhatsApp ad" oninput="updateState('paidAction', this.value)" />
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- P&L Ratio Callout -->
+
+          <div class="bg-obsidian/80 border border-slateBorder rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+
+            <div class="flex flex-wrap items-center gap-2">
+
+              <span class="font-mono-tag text-solarAmber font-bold">80% VALUE / 20% OFFER RULE:</span>
+
+              <span class="text-offWhite">Promotional blasts burn trust. Teach, show proof, and reveal your craft 4 times for every 1 direct sales ask.</span>
+
+            </div>
+
+            <span class="font-mono-tag text-coolGray shrink-0">Loop: Paid → Owned → Earned</span>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- 24-Minute Weekly Content Batcher & Repurposing Engine -->
+
+        <div class="bg-slateCard border border-slateBorder rounded-xl p-5 sm:p-6 space-y-5">
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+            <div>
+
+              <span class="font-mono-tag text-xs uppercase text-solarAmber">Write Once · Publish Everywhere</span>
+
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5">Weekly 4-Post Batch &amp; Repurposing Planner</h3>
+
+            </div>
+
+            <div class="font-mono-tag text-xs bg-obsidian border border-slateBorder px-3 py-1.5 rounded-lg text-warmGold">
+
+              1 Core Idea → 3 Reels · 5 Carousels · 10 Stories · 1 Email
+
+            </div>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <div class="bg-obsidian border border-slateBorder rounded-lg p-4">
+
+              <label for="batchHowTo" class="block font-mono-tag text-xs uppercase text-solarAmber mb-1.5">01 // How-To / Educational Post (Value)</label>
+
+              <textarea id="batchHowTo" rows="2" class="ap-textarea text-xs" placeholder="e.g., 3 ways to cook foxtail millet without turning it mushy" oninput="updateState('batchHowTo', this.value)"></textarea>
+
+            </div>
+
+            <div class="bg-obsidian border border-slateBorder rounded-lg p-4">
+
+              <label for="batchProof" class="block font-mono-tag text-xs uppercase text-solarAmber mb-1.5">02 // Customer Proof / Before-After Story</label>
+
+              <textarea id="batchProof" rows="2" class="ap-textarea text-xs" placeholder="e.g., Screenshot of Priya's WhatsApp review after switching breakfasts" oninput="updateState('batchProof', this.value)"></textarea>
+
+            </div>
+
+            <div class="bg-obsidian border border-slateBorder rounded-lg p-4">
+
+              <label for="batchBTS" class="block font-mono-tag text-xs uppercase text-solarAmber mb-1.5">03 // Behind-the-Scenes (Making-Of)</label>
+
+              <textarea id="batchBTS" rows="2" class="ap-textarea text-xs" placeholder="e.g., Morning roasting & small-batch stone-grinding in our Bengaluru kitchen" oninput="updateState('batchBTS', this.value)"></textarea>
+
+            </div>
+
+            <div class="bg-obsidian border border-slateBorder rounded-lg p-4">
+
+              <label for="batchWhatsApp" class="block font-mono-tag text-xs uppercase text-warmGold mb-1.5">04 // WhatsApp Status &amp; Direct Offer (20% Ask)</label>
+
+              <textarea id="batchWhatsApp" rows="2" class="ap-textarea text-xs" placeholder="e.g., Fresh Friday batch closes at 6 PM—reply 'BOX' to reserve yours" oninput="updateState('batchWhatsApp', this.value)"></textarea>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- ===================================================================== -->
+
+      <!-- TAB 3: 1ST-PARTY DATA & UNIVERSE-OF-ONE MAPPER                        -->
+
+      <!-- ===================================================================== -->
+
+      <section id="tab-panel-3" role="tabpanel" aria-labelledby="tab-btn-3" hidden class="tab-panel hidden space-y-6">
+
+        <div class="bg-slateCard border border-slateBorder p-5 rounded-xl">
+
+          <div class="font-mono-tag text-xs uppercase tracking-wider text-solarAmber">Part 3 // The Only Controllable P&amp;L Lever Left</div>
+
+          <h2 class="text-xl sm:text-2xl font-bold mt-1">1st-Party Data &amp; Universe-of-One Retention Mapper</h2>
+
+          <p class="text-sm text-coolGray mt-1">Stop renting customers from ad platforms. Every data point you collect must reduce CAC, increase retention, or lift LTV.</p>
+
+        </div>
+
+
+
+        <!-- 4-Question Filter & DPDP Compliance Grid -->
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- Four Questions Before You Collect -->
+
+          <div class="bg-slateCard border border-slateBorder rounded-xl p-5 space-y-4">
+
+            <div class="flex items-center justify-between gap-2">
+
+              <h3 class="text-base font-bold text-white">The 4-Question Data Filter</h3>
+
+              <span class="font-mono-tag text-[11px] text-solarAmber">Context &gt; Bare Clicks</span>
+
+            </div>
+
+            <p class="text-xs text-coolGray">If a data point does not pay for itself, it is an operational cost—not a strategy.</p>
+
+
+
+            <div class="space-y-3">
+
+              <label for="dq1" class="flex items-start gap-3 bg-obsidian border border-slateBorder p-3.5 min-h-[44px] rounded-lg cursor-pointer">
+
+                <input id="dq1" type="checkbox" class="ap-checkbox mt-0.5" onchange="updateState('dq1', this.checked)" />
+
+                <span class="text-xs leading-relaxed">
+
+                  <strong class="font-semibold text-white">1. Context:</strong>
+
+                  <span class="text-coolGray"> Are we recording <em>why, when, and where</em> they inquired or dropped off?</span>
+
+                </span>
+
+              </label>
+
+              <label for="dq2" class="flex items-start gap-3 bg-obsidian border border-slateBorder p-3.5 min-h-[44px] rounded-lg cursor-pointer">
+
+                <input id="dq2" type="checkbox" class="ap-checkbox mt-0.5" onchange="updateState('dq2', this.checked)" />
+
+                <span class="text-xs leading-relaxed">
+
+                  <strong class="font-semibold text-white">2. Use:</strong>
+
+                  <span class="text-coolGray"> Do we have a concrete follow-up action triggered by this data?</span>
+
+                </span>
+
+              </label>
+
+              <label for="dq3" class="flex items-start gap-3 bg-obsidian border border-slateBorder p-3.5 min-h-[44px] rounded-lg cursor-pointer">
+
+                <input id="dq3" type="checkbox" class="ap-checkbox mt-0.5" onchange="updateState('dq3', this.checked)" />
+
+                <span class="text-xs leading-relaxed">
+
+                  <strong class="font-semibold text-white">3. Cost Reduction:</strong>
+
+                  <span class="text-coolGray"> Does this lower what we spend to win or re-engage the customer?</span>
+
+                </span>
+
+              </label>
+
+              <label for="dq4" class="flex items-start gap-3 bg-obsidian border border-slateBorder p-3.5 min-h-[44px] rounded-lg cursor-pointer">
+
+                <input id="dq4" type="checkbox" class="ap-checkbox mt-0.5" onchange="updateState('dq4', this.checked)" />
+
+                <span class="text-xs leading-relaxed">
+
+                  <strong class="font-semibold text-white">4. Behaviour Influence:</strong>
+
+                  <span class="text-coolGray"> Can we personalize the next message to change purchase frequency?</span>
+
+                </span>
+
+              </label>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- Data Audit & DPDP Privacy Compliance -->
+
+          <div class="bg-slateCard border border-slateBorder rounded-xl p-5 flex flex-col justify-between space-y-4">
+
+            <div class="space-y-3.5">
+
+              <div class="flex items-center justify-between gap-2">
+
+                <h3 class="text-base font-bold text-white">Your 3 Core Data Points &amp; DPDP Floor</h3>
+
+                <span class="font-mono-tag text-[11px] text-warmGold">India DPDP Ready</span>
+
+              </div>
+
+              <div>
+
+                <label for="dataPointsList" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">3 Data Points You Will Capture With Context</label>
+
+                <input id="dataPointsList" type="text" class="ap-input text-xs" placeholder="e.g., 1. WhatsApp + Product Interest, 2. First Order Date, 3. Replenishment Cycle" oninput="updateState('dataPointsList', this.value)" />
+
+              </div>
+
+              <div>
+
+                <label for="dataStackTool" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">Where You Store It (Stack Under ₹2,000/mo)</label>
+
+                <input id="dataStackTool" type="text" class="ap-input text-xs" placeholder="e.g., Google Sheets / Zoho Free CRM + WhatsApp Business Labels" oninput="updateState('dataStackTool', this.value)" />
+
+              </div>
+
+            </div>
+
+
+
+            <div class="bg-obsidian border border-slateBorder rounded-lg p-3.5 space-y-2.5">
+
+              <div class="font-mono-tag text-[11px] uppercase text-solarAmber">DPDP Compliance Checklist</div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+
+                <label for="dpdp1" class="flex items-center gap-2 min-h-[44px] px-2 rounded cursor-pointer">
+
+                  <input id="dpdp1" type="checkbox" class="ap-checkbox" onchange="updateState('dpdp1', this.checked)" />
+
+                  <span class="text-offWhite">Clear Consent</span>
+
+                </label>
+
+                <label for="dpdp2" class="flex items-center gap-2 min-h-[44px] px-2 rounded cursor-pointer">
+
+                  <input id="dpdp2" type="checkbox" class="ap-checkbox" onchange="updateState('dpdp2', this.checked)" />
+
+                  <span class="text-offWhite">Minimum Data Only</span>
+
+                </label>
+
+                <label for="dpdp3" class="flex items-center gap-2 min-h-[44px] px-2 rounded cursor-pointer">
+
+                  <input id="dpdp3" type="checkbox" class="ap-checkbox" onchange="updateState('dpdp3', this.checked)" />
+
+                  <span class="text-offWhite">Stated Purpose</span>
+
+                </label>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Universe-of-One 3-Segment Retention Builder -->
+
+        <div class="bg-slateCard border border-slateBorder rounded-xl p-5 sm:p-6 space-y-4">
+
+          <div>
+
+            <span class="font-mono-tag text-xs uppercase text-solarAmber">Segment First · Personalize Second</span>
+
+            <h3 class="text-lg font-bold text-white mt-0.5">Universe-of-One WhatsApp / Email Retention Sequences</h3>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+            <!-- Segment 1: First-Time Buyers -->
+
+            <div class="bg-obsidian border border-slateBorder rounded-xl p-4 space-y-3">
+
+              <div class="flex items-center justify-between gap-2">
+
+                <label for="segFirstTime" class="font-display font-bold text-white">01. First-Time Buyers</label>
+
+                <span class="font-mono-tag text-[10px] text-solarAmber bg-slateCard px-2 py-0.5 rounded shrink-0">Day 1–7</span>
+
+              </div>
+
+              <p class="text-xs text-coolGray">Goal: Welcome them &amp; ensure product success so they experience value immediately.</p>
+
+              <textarea id="segFirstTime" rows="3" class="ap-textarea text-xs" placeholder="e.g., Hi [Name], thank you for trying our millet box! Here is a 60-sec recipe card so your first batch turns out perfect." oninput="updateState('segFirstTime', this.value)"></textarea>
+
+            </div>
+
+
+
+            <!-- Segment 2: Repeat Buyers -->
+
+            <div class="bg-obsidian border border-slateBorder rounded-xl p-4 space-y-3">
+
+              <div class="flex items-center justify-between gap-2">
+
+                <label for="segRepeat" class="font-display font-bold text-white">02. Repeat Buyers</label>
+
+                <span class="font-mono-tag text-[10px] text-solarAmber bg-slateCard px-2 py-0.5 rounded shrink-0">Order 2+</span>
+
+              </div>
+
+              <p class="text-xs text-coolGray">Goal: Thank them, ask for a review/referral, and introduce a high-margin bundle.</p>
+
+              <textarea id="segRepeat" rows="3" class="ap-textarea text-xs" placeholder="e.g., Hi [Name], you're among our core patrons! Enjoy early access to our festive ghee & laddoo combo + a ₹100 friend referral code." oninput="updateState('segRepeat', this.value)"></textarea>
+
+            </div>
+
+
+
+            <!-- Segment 3: Lapsed Buyers -->
+
+            <div class="bg-obsidian border border-slateBorder rounded-xl p-4 space-y-3">
+
+              <div class="flex items-center justify-between gap-2">
+
+                <label for="segLapsed" class="font-display font-bold text-white">03. Lapsed Buyers</label>
+
+                <span class="font-mono-tag text-[10px] text-warmGold bg-slateCard px-2 py-0.5 rounded shrink-0">45+ Days Silent</span>
+
+              </div>
+
+              <p class="text-xs text-coolGray">Goal: Remind them why they chose you without heavy margin-destroying discounts.</p>
+
+              <textarea id="segLapsed" rows="3" class="ap-textarea text-xs" placeholder="e.g., Hi [Name], we're roasting a fresh small batch this Thursday—would you like us to set aside your usual pack?" oninput="updateState('segLapsed', this.value)"></textarea>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Metric Ownership Contract -->
+
+        <div class="bg-slateCard border border-solarAmber/40 rounded-xl p-5">
+
+          <div class="font-mono-tag text-xs uppercase text-solarAmber mb-3">P&amp;L Governance // A KPI Without an Owner Is Just Noise</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+            <div>
+
+              <label for="ownedMetric" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">Primary North-Star Metric</label>
+
+              <select id="ownedMetric" class="ap-select text-xs" onchange="updateState('ownedMetric', this.value)">
+
+                <option value="Repeat Purchase Rate (%)">Repeat Purchase Rate (%)</option>
+
+                <option value="Customer Acquisition Cost (CAC ₹)">Customer Acquisition Cost (CAC ₹)</option>
+
+                <option value="Customer Lifetime Value (LTV ₹)">Customer Lifetime Value (LTV ₹)</option>
+
+                <option value="WhatsApp Lead-to-Order Conversion (%)">WhatsApp Lead-to-Order Conversion (%)</option>
+
+              </select>
+
+            </div>
+
+            <div>
+
+              <label for="metricOwner" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">Named Metric Owner</label>
+
+              <input id="metricOwner" type="text" class="ap-input text-xs" placeholder="e.g., Founder / Ops Lead" oninput="updateState('metricOwner', this.value)" />
+
+            </div>
+
+            <div>
+
+              <label for="metricCadence" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">Review Cadence</label>
+
+              <select id="metricCadence" class="ap-select text-xs" onchange="updateState('metricCadence', this.value)">
+
+                <option value="Every Monday (Weekly)">Every Monday (Weekly)</option>
+
+                <option value="1st of Every Month (Monthly)">1st of Every Month (Monthly)</option>
+
+                <option value="Bi-Weekly Friday Audit">Bi-Weekly Friday Audit</option>
+
+              </select>
+
+            </div>
+
+            <div>
+
+              <label for="metricTrigger" class="block font-mono-tag text-[11px] uppercase text-coolGray mb-1">Action Trigger When It Moves</label>
+
+              <input id="metricTrigger" type="text" class="ap-input text-xs" placeholder="e.g., If repeat rate < 25%, trigger Day-20 WhatsApp check-in" oninput="updateState('metricTrigger', this.value)" />
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- ===================================================================== -->
+
+      <!-- TAB 4: 90-DAY P&L PLAYBOOK & CUT / KEEP AUDIT                         -->
+
+      <!-- ===================================================================== -->
+
+      <section id="tab-panel-4" role="tabpanel" aria-labelledby="tab-btn-4" hidden class="tab-panel hidden space-y-6">
+
+        <div class="bg-slateCard border border-slateBorder p-5 rounded-xl">
+
+          <div class="font-mono-tag text-xs uppercase tracking-wider text-solarAmber">Part 4 &amp; Part 5 // Three Habits · 24 Minutes a Week</div>
+
+          <h2 class="text-xl sm:text-2xl font-bold mt-1">The 90-Day Execution Playbook &amp; Cut / Keep Audit</h2>
+
+          <p class="text-sm text-coolGray mt-1">Protect margin by cutting vanity leaks first, then layering one lever every 30 days.</p>
+
+        </div>
+
+
+
+        <!-- Cut These vs Keep These Audit -->
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- CUT THESE -->
+
+          <div class="bg-slateCard border border-slateBorder rounded-xl p-5 space-y-3">
+
+            <div class="flex items-center justify-between gap-2 border-b border-slateBorder pb-3">
+
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+
+                <span class="w-2.5 h-2.5 rounded-full bg-warmGold shrink-0" aria-hidden="true"></span>
+
+                <span>Cut These (Stop Margin &amp; Time Leaks)</span>
+
+              </h3>
+
+              <span class="font-mono-tag text-[11px] text-coolGray shrink-0">COMMIT TO STOP</span>
+
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+
+              <label for="cut1" class="flex items-center gap-3 bg-obsidian border border-slateBorder p-3.5 min-h-[44px] rounded-lg cursor-pointer">
+
+                <input id="cut1" type="checkbox" class="ap-checkbox" onchange="updateState('cut1', this.checked)" />
+
+                <span class="text-offWhite"><strong class="text-white">Stop buying cold data lists</strong> — build and own your own customer list.</span>
+
+              </label>
+
+              <label for="cut2" class="flex items-center gap-3 bg-obsidian border border-slateBorder p-3.5 min-h-[44px] rounded-lg cursor-pointer">
+
+                <input id="cut2" type="checkbox" class="ap-checkbox" onchange="updateState('cut2', this.checked)" />
+
+                <span class="text-offWhite"><strong class="text-white">Stop chasing vanity likes</strong> — track saves, shares, DMs, leads, and orders.</span>
+
+              </label>
+
+              <label for="cut3" class="flex items-center gap-3 bg-obsidian border border-slateBorder p-3.5 min-h-[44px] rounded-lg cursor-pointer">
+
+                <input id="cut3" type="checkbox" class="ap-checkbox" onchange="updateState('cut3', this.checked)" />
+
+                <span class="text-offWhite"><strong class="text-white">Stop promo-first posts</strong> — hold the 80% value / 20% offer ratio.</span>
+
+              </label>
+
+              <label for="cut4" class="flex items-center gap-3 bg-obsidian border border-slateBorder p-3.5 min-h-[44px] rounded-lg cursor-pointer">
+
+                <input id="cut4" type="checkbox" class="ap-checkbox" onchange="updateState('cut4', this.checked)" />
+
+                <span class="text-offWhite"><strong class="text-white">Stop letting inquiries go cold</strong> — follow up within 24 hours with context.</span>
+
+              </label>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- KEEP THESE -->
+
+          <div class="bg-slateCard border border-slateBorder rounded-xl p-5 space-y-3">
+
+            <div class="flex items-center justify-between gap-2 border-b border-slateBorder pb-3">
+
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+
+                <span class="w-2.5 h-2.5 rounded-full bg-solarAmber shrink-0" aria-hidden="true"></span>
+
+                <span>Keep These (Compounding Habits)</span>
+
+              </h3>
+
+              <span class="font-mono-tag text-[11px] text-solarAmber shrink-0">WEEKLY RITUAL</span>
+
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+
+              <label for="keep1" class="flex items-center gap-3 bg-obsidian border border-slateBorder p-3.5 min-h-[44px] rounded-lg cursor-pointer">
+
+                <input id="keep1" type="checkbox" class="ap-checkbox" onchange="updateState('keep1', this.checked)" />
+
+                <span class="text-offWhite"><strong class="text-white">One flagship offer per channel</strong> — clear, unambiguous buyer path.</span>
+
+              </label>
+
+              <label for="keep2" class="flex items-center gap-3 bg-obsidian border border-slateBorder p-3.5 min-h-[44px] rounded-lg cursor-pointer">
+
+                <input id="keep2" type="checkbox" class="ap-checkbox" onchange="updateState('keep2', this.checked)" />
+
+                <span class="text-offWhite"><strong class="text-white">Batch 4 posts in one sitting</strong> — protect founder hours for operations.</span>
+
+              </label>
+
+              <label for="keep3" class="flex items-center gap-3 bg-obsidian border border-slateBorder p-3.5 min-h-[44px] rounded-lg cursor-pointer">
+
+                <input id="keep3" type="checkbox" class="ap-checkbox" onchange="updateState('keep3', this.checked)" />
+
+                <span class="text-offWhite"><strong class="text-white">WhatsApp for relationship &amp; service</strong> — segmented, never blasted.</span>
+
+              </label>
+
+              <label for="keep4" class="flex items-center gap-3 bg-obsidian border border-slateBorder p-3.5 min-h-[44px] rounded-lg cursor-pointer">
+
+                <input id="keep4" type="checkbox" class="ap-checkbox" onchange="updateState('keep4', this.checked)" />
+
+                <span class="text-offWhite"><strong class="text-white">One owned metric with a named owner</strong> — reviewed on a fixed schedule.</span>
+
+              </label>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- 3-Phase 90-Day Roadmap Builder -->
+
+        <div class="bg-slateCard border border-slateBorder rounded-xl p-5 sm:p-6 space-y-5">
+
+          <div>
+
+            <span class="font-mono-tag text-xs uppercase text-solarAmber">Phased Rollout // One Lever Every 30 Days</span>
+
+            <h3 class="text-lg font-bold text-white mt-0.5">Your 90-Day Marketing P&amp;L Execution Plan</h3>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+            <!-- Days 1-30 -->
+
+            <div class="bg-obsidian border border-slateBorder rounded-xl p-4 space-y-3">
+
+              <div class="flex items-center justify-between">
+
+                <span class="font-mono-tag text-xs font-bold text-solarAmber">DAYS 01–30</span>
+
+                <span class="font-mono-tag text-[10px] text-coolGray">FOUNDATION</span>
+
+              </div>
+
+              <label for="plan30" class="block text-base font-bold text-white">Data Habit + 1 Nurture Sequence</label>
+
+              <p class="text-xs text-coolGray">Audit existing contacts, set up WhatsApp labels + consent, and launch your first-time buyer sequence.</p>
+
+              <textarea id="plan30" rows="3" class="ap-textarea text-xs" placeholder="Specific deliverable for Days 1–30..." oninput="updateState('plan30', this.value)"></textarea>
+
+            </div>
+
+
+
+            <!-- Days 31-60 -->
+
+            <div class="bg-obsidian border border-slateBorder rounded-xl p-4 space-y-3">
+
+              <div class="flex items-center justify-between">
+
+                <span class="font-mono-tag text-xs font-bold text-solarAmber">DAYS 31–60</span>
+
+                <span class="font-mono-tag text-[10px] text-coolGray">AMPLIFICATION</span>
+
+              </div>
+
+              <label for="plan60" class="block text-base font-bold text-white">Activate One Earned Lever</label>
+
+              <p class="text-xs text-coolGray">Collect 10 structured customer reviews/UGC clips and launch a simple customer referral ask.</p>
+
+              <textarea id="plan60" rows="3" class="ap-textarea text-xs" placeholder="Specific deliverable for Days 31–60..." oninput="updateState('plan60', this.value)"></textarea>
+
+            </div>
+
+
+
+            <!-- Days 61-90 -->
+
+            <div class="bg-obsidian border border-slateBorder rounded-xl p-4 space-y-3">
+
+              <div class="flex items-center justify-between">
+
+                <span class="font-mono-tag text-xs font-bold text-warmGold">DAYS 61–90</span>
+
+                <span class="font-mono-tag text-[10px] text-coolGray">SCALE</span>
+
+              </div>
+
+              <label for="plan90" class="block text-base font-bold text-white">One Measured Paid Offer</label>
+
+              <p class="text-xs text-coolGray">Deploy 15% paid budget strictly on your winning offer and measure CAC against repeat LTV.</p>
+
+              <textarea id="plan90" rows="3" class="ap-textarea text-xs" placeholder="Specific deliverable for Days 61–90..." oninput="updateState('plan90', this.value)"></textarea>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Bottom Action Card: Export PDF + Book 30-Min Strategy Audit -->
+
+        <div class="bg-slateCard border border-solarAmber/60 rounded-xl p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+
+          <div class="space-y-1.5 max-w-2xl">
+
+            <div class="font-mono-tag text-xs uppercase text-solarAmber">Next Step // Ready For Your Business</div>
+
+            <h3 class="text-xl font-bold text-white">Export Your Complete Branded Playbook or Book a 1st-Party Data Audit</h3>
+
+            <p class="text-sm text-offWhite/90">
+
+              Download your customized executive PDF now, or book a 30-minute session with <strong class="text-white">Surya Narayanan</strong> to wire up your first nurture sequence and P&amp;L dashboard.
+
+            </p>
+
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+
+            <button type="button" onclick="exportBrandedPDF()" class="inline-flex items-center gap-2 bg-solarAmber hover:bg-warmGold text-obsidian font-semibold text-sm px-5 min-h-[44px] rounded-lg transition cursor-pointer shadow-md">
+
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+
+              <span>Download Branded PDF</span>
+
+            </button>
+
+            <a href="https://cal.com/surya-narayanan-vrchasv/30min" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-obsidian hover:bg-[#22222B] text-solarAmber border border-solarAmber font-medium text-sm px-5 min-h-[44px] rounded-lg transition" aria-label="Book 30-Minute Strategy Audit on Cal.com">
+
+              <span>Book 30-Min Audit</span>
+
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+    </main>
+
+
+
+    <!-- BRANDED ADVISOR FOOTER -->
+
+    <footer class="border-t border-slateBorder bg-slateCard/40 mt-12">
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+
+          <!-- Brand Identity -->
+
+          <div class="space-y-2">
+
+            <a href="https://www.apexpragmatika.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 min-h-[44px] rounded-lg" aria-label="Apex Pragmatika Website">
+
+              <svg width="26" height="26" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+                <rect x="1.5" y="1.5" width="41" height="41" rx="8" fill="#1C1C24" stroke="#2A2A35" stroke-width="1.5"/>
+
+                <path d="M10 30L18 25L25 27L34 18" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2"/>
+
+                <path d="M10 29L18 21L24 23L34 11" stroke="#FBBF24" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <polygon points="34,11 28,11 34,17" fill="#FBBF24"/>
+
+              </svg>
+
+              <span class="font-display font-bold tracking-[0.14em] text-white text-sm">APEX PRAGMATIKA</span>
+
+            </a>
+
+            <p class="text-xs text-coolGray leading-relaxed">
+
+              Fractional CMO Advisory &amp; Marketing P&amp;L Engineering. We build, operate, and transfer internal marketing P&amp;L engines for profit-disciplined business owners—never agency dependency.
+
+            </p>
+
+          </div>
+
+
+
+          <!-- Advisor Links -->
+
+          <div class="space-y-1.5 text-xs">
+
+            <div class="font-mono-tag text-[11px] uppercase text-solarAmber">Principal Advisor</div>
+
+            <div class="text-white font-semibold text-sm">Surya Narayanan</div>
+
+            <div class="flex flex-col space-y-1 text-coolGray pt-1">
+
+              <a href="https://www.apexpragmatika.com/" target="_blank" rel="noopener noreferrer" class="hover:text-solarAmber py-1 transition break-safe" aria-label="Visit Apex Pragmatika Website">Web: https://www.apexpragmatika.com/</a>
+
+              <a href="https://cal.com/surya-narayanan-vrchasv/30min" target="_blank" rel="noopener noreferrer" class="hover:text-solarAmber py-1 transition break-safe" aria-label="Book Strategy Call on Cal.com">Strategy Call: cal.com/surya-narayanan-vrchasv/30min</a>
+
+              <a href="https://www.linkedin.com/in/nsuryanarayanan/" target="_blank" rel="noopener noreferrer" class="hover:text-solarAmber py-1 transition break-safe" aria-label="Connect with Surya Narayanan on LinkedIn">LinkedIn: linkedin.com/in/nsuryanarayanan</a>
+
+              <a href="mailto:surya@apexpragmatika.com" target="_blank" rel="noopener noreferrer" class="hover:text-solarAmber py-1 transition break-safe" aria-label="Email Surya Narayanan">Email: surya@apexpragmatika.com</a>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- Workshop Attribution -->
+
+          <div class="space-y-2 text-xs md:text-right">
+
+            <div class="font-mono-tag text-[11px] uppercase text-warmGold">Workshop Edition</div>
+
+            <div class="text-offWhite font-medium">Marketing for Women Entrepreneurs</div>
+
+            <div class="text-coolGray">Ubuntu Consortium · Bengaluru &amp; Karnataka</div>
+
+            <div class="pt-1">
+
+              <button type="button" onclick="exportBrandedPDF()" class="inline-flex items-center text-solarAmber hover:text-warmGold font-mono-tag text-xs min-h-[44px] underline underline-offset-4 cursor-pointer">
+
+                <span>Generate Executive PDF Copy →</span>
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </div>
+
+
+
+  <!-- MOBILE STICKY BOTTOM ACTION BAR (<1024px) -->
+
+  <div id="mobile-sticky-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-obsidian/95 backdrop-blur-md border-t border-slateBorder px-3 py-2 flex items-center justify-between gap-2">
+
+    <a href="https://cal.com/surya-narayanan-vrchasv/30min" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-slateCard border border-solarAmber/50 text-solarAmber font-medium text-xs min-h-[44px] px-3 rounded-lg" aria-label="Book 30-Minute Strategy Audit">
+
+      <span>Book 30-Min Audit</span>
+
+    </a>
+
+    <button type="button" onclick="exportBrandedPDF()" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-solarAmber text-obsidian font-semibold text-xs min-h-[44px] px-3 rounded-lg shadow-sm">
+
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+
+      <span>Download PDF</span>
+
+    </button>
+
+  </div>
+
+
+
+  <!-- ========================================================================= -->
+
+  <!-- HIDDEN / DEDICATED EXECUTIVE PDF DOCUMENT TEMPLATE (CLIENT-SIDE RENDER)   -->
+
+  <!-- ========================================================================= -->
+
+  <div id="pdf-render-wrapper" aria-hidden="true" style="position: fixed; left: -9999px; top: 0; width: 794px; z-index: -1;">
+
+    <div id="pdf-document" style="background-color: #121216; color: #F4F4F6; font-family: 'Inter', sans-serif; padding: 32px 36px; width: 794px;">
+
+
+
+      <!-- PDF HEADER: APEX PRAGMATIKA BRAND LOCKUP & ADVISOR DETAILS -->
+
+      <div class="pdf-card-guard" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #FBBF24; padding-bottom: 16px; margin-bottom: 18px;">
+
+        <a href="https://www.apexpragmatika.com/" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 12px; text-decoration: none;" aria-label="Apex Pragmatika Website">
+
+          <svg width="40" height="40" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+            <rect x="1.5" y="1.5" width="41" height="41" rx="8" fill="#1C1C24" stroke="#2A2A35" stroke-width="1.5"/>
+
+            <line x1="9" y1="33" x2="35" y2="33" stroke="#2A2A35" stroke-width="1.5" stroke-linecap="round"/>
+
+            <line x1="9" y1="11" x2="9" y2="33" stroke="#2A2A35" stroke-width="1.5" stroke-linecap="round"/>
+
+            <path d="M10 30L18 25L25 27L34 18" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2"/>
+
+            <path d="M10 29L18 21L24 23L34 11" stroke="#FBBF24" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <polygon points="34,11 28,11 34,17" fill="#FBBF24"/>
+
+            <circle cx="18" cy="21" r="2.2" fill="#121216" stroke="#FBBF24" stroke-width="1.75"/>
+
+          </svg>
+
+          <div>
+
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.14em; color: #FFFFFF;">
+
+              APEX PRAGMATIKA
+
+            </div>
+
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.08em; color: #FBBF24; text-transform: uppercase; margin-top: 2px;">
+
+              Fractional CMO Advisory &amp; Marketing P&amp;L Engineering
+
+            </div>
+
+          </div>
+
+        </a>
+
+
+
+        <div style="text-align: right; font-size: 9.5px; line-height: 1.5; color: #9CA3AF;">
+
+          <div style="color: #FFFFFF; font-weight: 600; font-size: 10.5px;">Surya Narayanan · Principal Advisor</div>
+
+          <div>Web: <a href="https://www.apexpragmatika.com/" target="_blank" rel="noopener noreferrer" style="color: #FBBF24; text-decoration: none;" aria-label="Apex Pragmatika Website">https://www.apexpragmatika.com/</a></div>
+
+          <div>Audit: <a href="https://cal.com/surya-narayanan-vrchasv/30min" target="_blank" rel="noopener noreferrer" style="color: #FBBF24; text-decoration: none;" aria-label="Book 30-Minute Strategy Audit">cal.com/surya-narayanan-vrchasv/30min</a></div>
+
+          <div>LinkedIn: <a href="https://www.linkedin.com/in/nsuryanarayanan/" target="_blank" rel="noopener noreferrer" style="color: #9CA3AF; text-decoration: none;" aria-label="Surya Narayanan LinkedIn">linkedin.com/in/nsuryanarayanan</a></div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- PDF TITLE & FOUNDER PROFILE BANNER -->
+
+      <div class="pdf-card-guard" style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 8px; padding: 14px 16px; margin-bottom: 16px;">
+
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+
+          <div>
+
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #FBBF24; text-transform: uppercase; letter-spacing: 0.06em;">
+
+              Ubuntu Consortium Workshop · Executive Takeaway Playbook
+
+            </div>
+
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: #FFFFFF; margin-top: 2px;">
+
+              <span id="pdf-businessName">Enterprise Playbook</span> — Marketing P&amp;L &amp; 1st-Party Data Plan
+
+            </div>
+
+          </div>
+
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9CA3AF; text-align: right;">
+
+            <div>DATE: <span id="pdf-date" style="color: #F4F4F6;"></span></div>
+
+            <div>MODEL: <span style="color: #FBBF24;">BUILD · OPERATE · TRANSFER</span></div>
+
+          </div>
+
+        </div>
+
+
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px solid #2A2A35; padding-top: 10px; font-size: 10px;">
+
+          <div>
+
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #9CA3AF; text-transform: uppercase; display: block;">Founder</span>
+
+            <strong id="pdf-founderName" style="color: #FFFFFF;">—</strong>
+
+          </div>
+
+          <div>
+
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #9CA3AF; text-transform: uppercase; display: block;">Segment &amp; Anchor</span>
+
+            <strong id="pdf-segment" style="color: #FFFFFF;">—</strong>
+
+          </div>
+
+          <div>
+
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #9CA3AF; text-transform: uppercase; display: block;">Market Focus</span>
+
+            <strong id="pdf-city" style="color: #FFFFFF;">—</strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- SECTION 1: THE SINGLE OFFER & ONE-PAGE FUNNEL -->
+
+      <div class="pdf-card-guard" style="margin-bottom: 16px;">
+
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #FBBF24; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">
+
+          01 // The Single Offer &amp; One-Page Customer Funnel
+
+        </div>
+
+        <div style="background-color: #1C1C24; border-left: 3px solid #FBBF24; border-top: 1px solid #2A2A35; border-right: 1px solid #2A2A35; border-bottom: 1px solid #2A2A35; border-radius: 6px; padding: 10px 14px; margin-bottom: 10px;">
+
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #9CA3AF; text-transform: uppercase;">Flagship Single Offer:</span>
+
+          <div id="pdf-singleOffer" style="font-size: 11.5px; font-weight: 600; color: #FFFFFF; margin-top: 2px;">—</div>
+
+        </div>
+
+
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+
+          <!-- PDF TOFU -->
+
+          <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 10px;">
+
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #FBBF24; font-weight: 700;">TOFU · AWARENESS</div>
+
+            <div style="font-size: 9px; color: #9CA3AF; margin-bottom: 6px;">Stop the scroll (Owned + Paid)</div>
+
+            <div style="font-size: 9.5px; margin-bottom: 4px;"><strong style="color: #FFFFFF;">Channel:</strong> <span id="pdf-tofuChannel" style="color: #F4F4F6;">—</span></div>
+
+            <div style="font-size: 9.5px; margin-bottom: 4px;"><strong style="color: #FFFFFF;">Hook:</strong> <span id="pdf-tofuMessage" style="color: #F4F4F6;">—</span></div>
+
+            <div style="font-size: 9.5px;"><strong style="color: #FBBF24;">Step:</strong> <span id="pdf-tofuAction" style="color: #F4F4F6;">—</span></div>
+
+          </div>
+
+          <!-- PDF MOFU -->
+
+          <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 10px;">
+
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #FBBF24; font-weight: 700;">MOFU · TRUST &amp; PROOF</div>
+
+            <div style="font-size: 9px; color: #9CA3AF; margin-bottom: 6px;">Show proof (Owned + Earned)</div>
+
+            <div style="font-size: 9.5px; margin-bottom: 4px;"><strong style="color: #FFFFFF;">Channel:</strong> <span id="pdf-mofuChannel" style="color: #F4F4F6;">—</span></div>
+
+            <div style="font-size: 9.5px; margin-bottom: 4px;"><strong style="color: #FFFFFF;">Proof:</strong> <span id="pdf-mofuMessage" style="color: #F4F4F6;">—</span></div>
+
+            <div style="font-size: 9.5px;"><strong style="color: #FBBF24;">Signal:</strong> <span id="pdf-mofuAction" style="color: #F4F4F6;">—</span></div>
+
+          </div>
+
+          <!-- PDF BOFU -->
+
+          <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 10px;">
+
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #FBBF24; font-weight: 700;">BOFU · ACTION &amp; ASK</div>
+
+            <div style="font-size: 9px; color: #9CA3AF; margin-bottom: 6px;">Make the ask (Owned Engine)</div>
+
+            <div style="font-size: 9.5px; margin-bottom: 4px;"><strong style="color: #FFFFFF;">Checkout:</strong> <span id="pdf-bofuChannel" style="color: #F4F4F6;">—</span></div>
+
+            <div style="font-size: 9.5px; margin-bottom: 4px;"><strong style="color: #FFFFFF;">Ask:</strong> <span id="pdf-bofuMessage" style="color: #F4F4F6;">—</span></div>
+
+            <div style="font-size: 9.5px;"><strong style="color: #FBBF24;">Retain:</strong> <span id="pdf-bofuAction" style="color: #F4F4F6;">—</span></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- SECTION 2: CAPITAL-DISCIPLINED MEDIA MIX & WEEKLY CONTENT BATCH -->
+
+      <div class="pdf-card-guard" style="margin-bottom: 16px;">
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #FBBF24; text-transform: uppercase; letter-spacing: 0.06em;">
+
+            02 // Capital-Disciplined Media Mix (60 / 25 / 15) &amp; Weekly Content Batch
+
+          </span>
+
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #FFFFFF; font-weight: 700;">
+
+            Monthly Budget: <span id="pdf-totalBudget" style="color: #FBBF24;">₹2,000</span>
+
+          </span>
+
+        </div>
+
+
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px;">
+
+          <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 9px 11px;">
+
+            <div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 9px;">
+
+              <span style="color: #FBBF24;">OWNED · 60%</span>
+
+              <strong id="pdf-ownedAmt" style="color: #FFFFFF;">₹1,200</strong>
+
+            </div>
+
+            <div id="pdf-ownedAct" style="font-size: 9.5px; color: #F4F4F6; margin-top: 4px;">—</div>
+
+          </div>
+
+          <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 9px 11px;">
+
+            <div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 9px;">
+
+              <span style="color: #F59E0B;">EARNED · 25%</span>
+
+              <strong id="pdf-earnedAmt" style="color: #FFFFFF;">₹500</strong>
+
+            </div>
+
+            <div id="pdf-earnedAct" style="font-size: 9.5px; color: #F4F4F6; margin-top: 4px;">—</div>
+
+          </div>
+
+          <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 9px 11px;">
+
+            <div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 9px;">
+
+              <span style="color: #FFFFFF;">PAID · 15%</span>
+
+              <strong id="pdf-paidAmt" style="color: #FFFFFF;">₹300</strong>
+
+            </div>
+
+            <div id="pdf-paidAct" style="font-size: 9.5px; color: #F4F4F6; margin-top: 4px;">—</div>
+
+          </div>
+
+        </div>
+
+
+
+        <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 10px 12px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 9.5px;">
+
+          <div><strong style="color: #FBBF24;">How-To (Value):</strong> <span id="pdf-batchHowTo" style="color: #F4F4F6;">—</span></div>
+
+          <div><strong style="color: #FBBF24;">Proof Story:</strong> <span id="pdf-batchProof" style="color: #F4F4F6;">—</span></div>
+
+          <div><strong style="color: #FBBF24;">Behind-the-Scenes:</strong> <span id="pdf-batchBTS" style="color: #F4F4F6;">—</span></div>
+
+          <div><strong style="color: #F59E0B;">WhatsApp Status (20% Ask):</strong> <span id="pdf-batchWhatsApp" style="color: #F4F4F6;">—</span></div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- SECTION 3: 1ST-PARTY DATA, RETENTION SEGMENTS & METRIC OWNERSHIP -->
+
+      <div class="pdf-card-guard" style="margin-bottom: 16px;">
+
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #FBBF24; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">
+
+          03 // 1st-Party Data Engine, Universe-of-One Sequences &amp; Metric Ownership
+
+        </div>
+
+
+
+        <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 9px 12px; margin-bottom: 8px; font-size: 9.5px; display: flex; justify-content: space-between; gap: 12px;">
+
+          <div><strong style="color: #FFFFFF;">3 Captured Signals:</strong> <span id="pdf-dataPoints" style="color: #F4F4F6;">—</span></div>
+
+          <div><strong style="color: #FFFFFF;">System:</strong> <span id="pdf-dataStack" style="color: #FBBF24;">—</span></div>
+
+        </div>
+
+
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 8px;">
+
+          <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 9px;">
+
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #FBBF24; margin-bottom: 3px;">FIRST-TIME BUYERS</div>
+
+            <div id="pdf-segFirstTime" style="font-size: 9.2px; color: #F4F4F6;">—</div>
+
+          </div>
+
+          <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 9px;">
+
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #FBBF24; margin-bottom: 3px;">REPEAT BUYERS</div>
+
+            <div id="pdf-segRepeat" style="font-size: 9.2px; color: #F4F4F6;">—</div>
+
+          </div>
+
+          <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 9px;">
+
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #F59E0B; margin-bottom: 3px;">LAPSED BUYERS</div>
+
+            <div id="pdf-segLapsed" style="font-size: 9.2px; color: #F4F4F6;">—</div>
+
+          </div>
+
+        </div>
+
+
+
+        <div style="background-color: #1C1C24; border: 1px solid #FBBF24; border-radius: 6px; padding: 8px 12px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 9.2px;">
+
+          <div><span style="color: #9CA3AF; display: block; font-size: 8px;">NORTH-STAR KPI</span><strong id="pdf-metric" style="color: #FBBF24;">—</strong></div>
+
+          <div><span style="color: #9CA3AF; display: block; font-size: 8px;">NAMED OWNER</span><strong id="pdf-owner" style="color: #FFFFFF;">—</strong></div>
+
+          <div><span style="color: #9CA3AF; display: block; font-size: 8px;">CADENCE</span><strong id="pdf-cadence" style="color: #FFFFFF;">—</strong></div>
+
+          <div><span style="color: #9CA3AF; display: block; font-size: 8px;">ACTION TRIGGER</span><strong id="pdf-trigger" style="color: #F4F4F6;">—</strong></div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- SECTION 4: 90-DAY P&L EXECUTION ROADMAP & AUDIT SUMMARY -->
+
+      <div class="pdf-card-guard" style="margin-bottom: 18px;">
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #FBBF24; text-transform: uppercase; letter-spacing: 0.06em;">
+
+            04 // 90-Day Marketing P&amp;L Execution Roadmap &amp; Governance
+
+          </span>
+
+          <span id="pdf-audit-score" style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #9CA3AF;">
+
+            DPDP &amp; Cut/Keep Readiness: 11/11 Checks
+
+          </span>
+
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+
+          <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 9px;">
+
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #FBBF24; font-weight: 700;">DAYS 01–30 · DATA + NURTURE</div>
+
+            <div id="pdf-plan30" style="font-size: 9.2px; color: #F4F4F6; margin-top: 4px;">—</div>
+
+          </div>
+
+          <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 9px;">
+
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #FBBF24; font-weight: 700;">DAYS 31–60 · EARNED LEVER</div>
+
+            <div id="pdf-plan60" style="font-size: 9.2px; color: #F4F4F6; margin-top: 4px;">—</div>
+
+          </div>
+
+          <div style="background-color: #1C1C24; border: 1px solid #2A2A35; border-radius: 6px; padding: 9px;">
+
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #F59E0B; font-weight: 700;">DAYS 61–90 · MEASURED PAID</div>
+
+            <div id="pdf-plan90" style="font-size: 9.2px; color: #F4F4F6; margin-top: 4px;">—</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- PDF FOOTER: ADVISORY ATTRIBUTION & BOOKING CALLOUT -->
+
+      <div class="pdf-card-guard" style="border-top: 1px solid #2A2A35; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 9px; color: #9CA3AF;">
+
+        <div>
+
+          <strong style="color: #FFFFFF;">Apex Pragmatika</strong> — P&amp;L alignment, capital discipline, and permanent internal team handover.
+
+          <div style="margin-top: 2px;">
+
+            Web: <a href="https://www.apexpragmatika.com/" target="_blank" rel="noopener noreferrer" style="color: #FBBF24; text-decoration: none;" aria-label="Apex Pragmatika Website">https://www.apexpragmatika.com/</a>
+
+            &nbsp;·&nbsp;
+
+            LinkedIn: <a href="https://www.linkedin.com/in/nsuryanarayanan/" target="_blank" rel="noopener noreferrer" style="color: #9CA3AF; text-decoration: none;" aria-label="Surya Narayanan LinkedIn">linkedin.com/in/nsuryanarayanan</a>
+
+            <a href="mailto:surya@apexpragmatika.com" style="color: #9CA3AF; text-decoration: none;" aria-label="Email Surya Narayanan">Email: surya@apexpragmatika.com</a>
+
+          </div>
+
+        </div>
+
+        <a href="https://cal.com/surya-narayanan-vrchasv/30min" target="_blank" rel="noopener noreferrer" style="text-align: right; background-color: #1C1C24; border: 1px solid #FBBF24; border-radius: 6px; padding: 6px 10px; text-decoration: none; display: block;" aria-label="Book 30-Minute 1st-Party Data Audit">
+
+          <div style="color: #FBBF24; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 700;">NEXT STEP: 30-MIN AUDIT</div>
+
+          <div style="color: #FFFFFF; font-weight: 600;">cal.com/surya-narayanan-vrchasv/30min</div>
+
+        </a>
+
+      </div>
+
+
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ACCESSIBLE LIVE TOAST / MESSAGE BOX (NO alert() OR confirm()) -->
+
+  <div id="toast-box" role="status" aria-live="polite" aria-atomic="true" class="fixed bottom-16 lg:bottom-5 right-4 sm:right-5 z-50 hidden max-w-sm bg-slateCard border border-solarAmber text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs">
+
+    <span class="w-2.5 h-2.5 rounded-full bg-solarAmber shrink-0" aria-hidden="true"></span>
+
+    <span id="toast-message" class="leading-snug">Notification</span>
+
+  </div>
+
+
+
+  <!-- ACCESSIBLE MODAL DIALOG FOR RESET (With Focus Trap & Escape Key Support) -->
+
+  <div id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-desc" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+
+    <div class="bg-slateCard border border-slateBorder max-w-md w-full rounded-xl p-6 space-y-4">
+
+      <div class="font-mono-tag text-xs uppercase text-solarAmber">Confirm Reset</div>
+
+      <h3 id="reset-modal-title" class="text-lg font-bold text-white">Reset Playbook to Workshop Defaults?</h3>
+
+      <p id="reset-modal-desc" class="text-xs text-coolGray leading-relaxed">
+
+        This will clear your custom entries and restore the default Ubuntu Consortium workshop template. Export a JSON backup first if you want to keep your current draft.
+
+      </p>
+
+      <div class="flex justify-end gap-3 pt-2">
+
+        <button type="button" id="reset-cancel-btn" onclick="closeResetModal()" class="px-4 min-h-[44px] rounded-lg text-xs font-medium text-offWhite bg-obsidian border border-slateBorder hover:text-white">
+
+          Cancel
+
+        </button>
+
+        <button type="button" id="reset-confirm-btn" onclick="performReset()" class="px-4 min-h-[44px] rounded-lg text-xs font-semibold text-obsidian bg-solarAmber hover:bg-warmGold">
+
+          Reset Template
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- APPLICATION LOGIC -->
+
+  <script>
+
+    const STORAGE_KEY = 'apex_pragmatika_ubuntu_playbook_v1';
+
+    let memoryFallbackStore = null;
+
+    let lastFocusedBeforeModal = null;
+
+
+
+    // Segment-specific strategic presets aligned with Slide 07 & Slide 15
+
+    const SEGMENT_PRESETS = {
+
+      'Food & Millets': {
+
+        anchor: 'Taste & Health',
+
+        singleOffer: 'Artisanal Roasted Millet Breakfast & Snack Taster Box (4 packs) delivered in 48 hours for ₹499.',
+
+        tofuChannel: 'Instagram Reels + Bengaluru Apartment WhatsApp Communities',
+
+        tofuMessage: '3-minute traditional millet recipes that keep kids full without maida or refined sugar.',
+
+        tofuAction: 'Save recipe reel or tap bio link to claim the ₹499 Taster Box.',
+
+        mofuChannel: 'WhatsApp Business Catalog + Customer Review Highlights',
+
+        mofuMessage: 'FSSAI certification, farmer-source transparency, and 25+ family WhatsApp taste reviews.',
+
+        mofuAction: 'Capture Name + WhatsApp number + family dietary preference.',
+
+        bofuChannel: 'Direct WhatsApp Order Flow + Instant UPI Link',
+
+        bofuMessage: 'Order your ₹499 Taster Box before Friday 6 PM; free home delivery on first order.',
+
+        bofuAction: 'Day-10 recipe check-in + Day-21 monthly pantry refill reminder.'
+
+      },
+
+      'Fashion & Handloom': {
+
+        anchor: 'Fit & Confidence',
+
+        singleOffer: 'Handwoven Ilkal / Khadi Everyday Workwear Kurta with custom sleeve & length tailoring for ₹1,850.',
+
+        tofuChannel: 'Instagram Reels (Drape & Styling) + LinkedIn Founder Story',
+
+        tofuMessage: 'One breathable handloom weave styled three ways—from 9 AM client pitch to 7 PM dinner.',
+
+        tofuAction: 'Comment "DRAPE" or click bio to view the 3-piece capsule lookbook.',
+
+        mofuChannel: 'WhatsApp Video Fit Consultation + Client Photo Lookbook',
+
+        mofuMessage: 'Real customer fit photos across body types, weave origin story, and wash-care guarantee.',
+
+        mofuAction: 'Capture Name + WhatsApp + size/fit preference.',
+
+        bofuChannel: 'WhatsApp Assisted Checkout + Razorpay/UPI Link',
+
+        bofuMessage: 'Reserve your custom-tailored piece from this month’s 20-unit loom batch; free size exchange.',
+
+        bofuAction: 'Day-7 fit confirmation + Day-30 coordinating dupatta/stole preview.'
+
+      },
+
+      'Handicrafts & Gifting': {
+
+        anchor: 'Craft & Giftability',
+
+        singleOffer: 'Curated Hand-Painted Brass & Eco-Box Corporate/Festive Gift Hamper (Min. 10 units) at ₹650/box.',
+
+        tofuChannel: 'Instagram Process Reels + LinkedIn Procurement Outreach',
+
+        tofuMessage: 'Watch how Karnataka artisans hand-finish every keepsake box in 7 steps—zero plastic packaging.',
+
+        tofuAction: 'Download the 6-page Festive & Corporate Gifting Catalog on WhatsApp.',
+
+        mofuChannel: 'WhatsApp Business Catalog + Unboxing Proof Videos',
+
+        mofuMessage: 'Past corporate client testimonials, custom logo branding mockups, and on-time dispatch proof.',
+
+        mofuAction: 'Capture Buyer Name + Company/Occasion + target delivery date.',
+
+        bofuChannel: 'Direct WhatsApp Quote + Sample Dispatch Link',
+
+        bofuMessage: 'Order 1 physical sample box today (credited 100% toward your bulk order).',
+
+        bofuAction: 'Post-event delivery confirmation + 60-day pre-festival reorder reminder.'
+
+      },
+
+      'Wellness & Beauty': {
+
+        anchor: 'Safety & Results',
+
+        singleOffer: '14-Day Cold-Pressed Botanical Scalp & Skin Repair Starter Ritual for ₹799.',
+
+        tofuChannel: 'Instagram Educational Reels + YouTube Shorts',
+
+        tofuMessage: 'Why harsh sulfates trigger rebound dryness—and the 2-ingredient botanical routine that calms skin.',
+
+        tofuAction: 'Take the 30-second Skin/Hair Type Quiz via WhatsApp.',
+
+        mofuChannel: 'WhatsApp Consultation + Before/After Customer Logs',
+
+        mofuMessage: 'Ingredient lab-test transparency, dermatologist/Ayurvedic formulation notes, and 14-day user diaries.',
+
+        mofuAction: 'Capture Name + WhatsApp + primary skin/hair concern.',
+
+        bofuChannel: 'Direct Order Page / WhatsApp Checkout',
+
+        bofuMessage: 'Start your 14-Day Ritual at ₹799 with a complimentary 1-on-1 usage check-in on Day 7.',
+
+        bofuAction: 'Day-7 usage check-in + Day-25 full-size replenishment nudge.'
+
+      },
+
+      'Services': {
+
+        anchor: 'Credibility & Rate',
+
+        singleOffer: 'Fixed-Scope 90-Minute Diagnostic & Action Blueprint for ₹2,500 (credited toward full engagement).',
+
+        tofuChannel: 'LinkedIn Case Breakdowns + WhatsApp Peer Groups',
+
+        tofuMessage: 'How one Bengaluru SME cut wasted vendor spend by 30% in 30 days using a single weekly audit.',
+
+        tofuAction: 'Save the 5-point checklist or book a 15-minute fit call.',
+
+        mofuChannel: 'Email Case Study + Client Outcome Testimonials',
+
+        mofuMessage: '3 documented client before/after scorecards and clear fixed-fee scope boundaries.',
+
+        mofuAction: 'Capture Name + Email/WhatsApp + primary operational bottleneck.',
+
+        bofuChannel: 'Calendar Booking + Direct Payment Link',
+
+        bofuMessage: 'Book one of 4 monthly Diagnostic slots at ₹2,500—walk away with a written 30-day execution roadmap.',
+
+        bofuAction: 'Day-14 implementation check-in + retainer/next-phase proposal.'
+
+      }
+
+    };
+
+
+
+    // Default Initial State
+
+    const DEFAULT_STATE = {
+
+      founderName: 'Ananya Rao',
+
+      businessName: 'Deccan Millet Kitchen',
+
+      segment: 'Food & Millets',
+
+      cityLocation: 'Bengaluru, Karnataka',
+
+      singleOffer: SEGMENT_PRESETS['Food & Millets'].singleOffer,
+
+      tofuChannel: SEGMENT_PRESETS['Food & Millets'].tofuChannel,
+
+      tofuMessage: SEGMENT_PRESETS['Food & Millets'].tofuMessage,
+
+      tofuAction: SEGMENT_PRESETS['Food & Millets'].tofuAction,
+
+      mofuChannel: SEGMENT_PRESETS['Food & Millets'].mofuChannel,
+
+      mofuMessage: SEGMENT_PRESETS['Food & Millets'].mofuMessage,
+
+      mofuAction: SEGMENT_PRESETS['Food & Millets'].mofuAction,
+
+      bofuChannel: SEGMENT_PRESETS['Food & Millets'].bofuChannel,
+
+      bofuMessage: SEGMENT_PRESETS['Food & Millets'].bofuMessage,
+
+      bofuAction: SEGMENT_PRESETS['Food & Millets'].bofuAction,
+
+      monthlyBudget: 2000,
+
+      ownedAction: 'WhatsApp Business catalog setup + weekly 4-post reel & carousel batching',
+
+      earnedAction: '2 complimentary Taster Boxes seeded to local nutrition & community leads for honest reviews',
+
+      paidAction: '₹100/day x 3 days Click-to-WhatsApp ad strictly on the ₹499 Taster Box',
+
+      batchHowTo: '3-minute roasted millet breakfast recipe with zero refined sugar',
+
+      batchProof: 'Customer WhatsApp screenshot: "My kids finished the entire bowl before school!"',
+
+      batchBTS: 'Small-batch stone-grinding & hygienic packing in our Bengaluru kitchen',
+
+      batchWhatsApp: 'Fresh Friday batch closes at 6 PM—reply "BOX" to reserve your ₹499 Taster Box',
+
+      dq1: true,
+
+      dq2: true,
+
+      dq3: true,
+
+      dq4: true,
+
+      dataPointsList: '1. WhatsApp + Product Interest, 2. First Order Date, 3. 21-Day Refill Cycle',
+
+      dataStackTool: 'Google Sheets CRM + WhatsApp Business Labels (₹0/mo)',
+
+      dpdp1: true,
+
+      dpdp2: true,
+
+      dpdp3: true,
+
+      segFirstTime: 'Hi [Name], thank you for ordering our Millet Taster Box! Here is a 60-sec prep guide so your first meal turns out delicious.',
+
+      segRepeat: 'Hi [Name], thank you for being a repeat patron! Enjoy early access to our new Festive Laddoo pack + a ₹100 friend referral code.',
+
+      segLapsed: 'Hi [Name], we are roasting a fresh small batch this Thursday—shall we set aside your usual breakfast pack?',
+
+      ownedMetric: 'Repeat Purchase Rate (%)',
+
+      metricOwner: 'Ananya Rao (Founder)',
+
+      metricCadence: 'Every Monday (Weekly)',
+
+      metricTrigger: 'If repeat rate drops below 28%, trigger Day-18 personal WhatsApp check-in',
+
+      cut1: true,
+
+      cut2: true,
+
+      cut3: true,
+
+      cut4: true,
+
+      keep1: true,
+
+      keep2: true,
+
+      keep3: true,
+
+      keep4: true,
+
+      plan30: 'Set up WhatsApp Business labels, capture 3 contextual data points on every inquiry, and launch the Day-1 First-Time Buyer welcome sequence.',
+
+      plan60: 'Collect 10 structured customer video/WhatsApp reviews and activate a simple "Share with a Friend" referral code.',
+
+      plan90: 'Deploy ₹300–₹500 Click-to-WhatsApp test strictly on the ₹499 Taster Box and audit CAC vs. 60-day repeat LTV.'
+
+    };
+
+
+
+    let appState = { ...DEFAULT_STATE };
+
+
+
+    // Safe String Sanitization (prevents XSS or malformed markup when writing values)
+
+    function sanitizeText(val, fallback = '—') {
+
+      if (val === null || val === undefined) return fallback;
+
+      const cleaned = String(val)
+
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+
+        .trim();
+
+      return cleaned.length > 0 ? cleaned : fallback;
+
+    }
+
+
+
+    // Toast notification helper (strictly avoiding alert/confirm)
+
+    function showToast(msg) {
+
+      const box = document.getElementById('toast-box');
+
+      const text = document.getElementById('toast-message');
+
+      text.textContent = msg;
+
+      box.classList.remove('hidden');
+
+      clearTimeout(window._toastTimer);
+
+      window._toastTimer = setTimeout(() => {
+
+        box.classList.add('hidden');
+
+      }, 3600);
+
+    }
+
+
+
+    // Load saved state from localStorage with in-memory fallback
+
+    function loadState() {
+
+      try {
+
+        const raw = window.localStorage.getItem(STORAGE_KEY) || memoryFallbackStore;
+
+        if (raw) {
+
+          const parsed = JSON.parse(raw);
+
+          if (parsed && typeof parsed === 'object') {
+
+            appState = { ...DEFAULT_STATE, ...parsed };
+
+          }
+
+        }
+
+      } catch (e) {
+
+        if (memoryFallbackStore) {
+
+          try {
+
+            appState = { ...DEFAULT_STATE, ...JSON.parse(memoryFallbackStore) };
+
+          } catch (_) {}
+
+        }
+
+      }
+
+      syncUIWithState();
+
+    }
+
+
+
+    // Save state to localStorage with in-memory fallback
+
+    function persistState() {
+
+      const serialized = JSON.stringify(appState);
+
+      memoryFallbackStore = serialized;
+
+      const statusEl = document.getElementById('save-status');
+
+      try {
+
+        window.localStorage.setItem(STORAGE_KEY, serialized);
+
+        if (statusEl) {
+
+          statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-solarAmber" aria-hidden="true"></span><span>Saved just now</span>';
+
+        }
+
+      } catch (e) {
+
+        if (statusEl) {
+
+          statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-warmGold" aria-hidden="true"></span><span>Saved in session</span>';
+
+        }
+
+      }
+
+    }
+
+
+
+    // Generic field update handler
+
+    function updateState(key, value) {
+
+      appState[key] = value;
+
+      persistState();
+
+    }
+
+
+
+    // Populate DOM inputs from appState
+
+    function syncUIWithState() {
+
+      const textFields = [
+
+        'founderName', 'businessName', 'cityLocation', 'singleOffer',
+
+        'tofuChannel', 'tofuMessage', 'tofuAction',
+
+        'mofuChannel', 'mofuMessage', 'mofuAction',
+
+        'bofuChannel', 'bofuMessage', 'bofuAction',
+
+        'ownedAction', 'earnedAction', 'paidAction',
+
+        'batchHowTo', 'batchProof', 'batchBTS', 'batchWhatsApp',
+
+        'dataPointsList', 'dataStackTool',
+
+        'segFirstTime', 'segRepeat', 'segLapsed',
+
+        'metricOwner', 'metricTrigger',
+
+        'plan30', 'plan60', 'plan90'
+
+      ];
+
+
+
+      textFields.forEach(id => {
+
+        const el = document.getElementById(id);
+
+        if (el) el.value = appState[id] || '';
+
+      });
+
+
+
+      const segEl = document.getElementById('segmentSelect');
+
+      if (segEl && SEGMENT_PRESETS[appState.segment]) {
+
+        segEl.value = appState.segment;
+
+      }
+
+      const metricEl = document.getElementById('ownedMetric');
+
+      if (metricEl) {
+
+        metricEl.value = appState.ownedMetric || 'Repeat Purchase Rate (%)';
+
+      }
+
+      const cadenceEl = document.getElementById('metricCadence');
+
+      if (cadenceEl) {
+
+        cadenceEl.value = appState.metricCadence || 'Every Monday (Weekly)';
+
+      }
+
+
+
+      const checkFields = ['dq1', 'dq2', 'dq3', 'dq4', 'dpdp1', 'dpdp2', 'dpdp3', 'cut1', 'cut2', 'cut3', 'cut4', 'keep1', 'keep2', 'keep3', 'keep4'];
+
+      checkFields.forEach(id => {
+
+        const el = document.getElementById(id);
+
+        if (el) el.checked = Boolean(appState[id]);
+
+      });
+
+
+
+      // Update Segment Anchor Badge
+
+      const preset = SEGMENT_PRESETS[appState.segment] || SEGMENT_PRESETS['Food & Millets'];
+
+      const badge = document.getElementById('segmentAnchorBadge');
+
+      if (badge) badge.textContent = `Value Anchor: ${preset.anchor}`;
+
+
+
+      // Update Budget Slider & Rupee Splits
+
+      const slider = document.getElementById('monthlyBudget');
+
+      if (slider) slider.value = appState.monthlyBudget;
+
+      updateBudget(appState.monthlyBudget, false);
+
+    }
+
+
+
+    // Segment change handler
+
+    function handleSegmentChange(segmentValue) {
+
+      appState.segment = segmentValue;
+
+      const preset = SEGMENT_PRESETS[segmentValue];
+
+      if (preset) {
+
+        const badge = document.getElementById('segmentAnchorBadge');
+
+        if (badge) badge.textContent = `Value Anchor: ${preset.anchor}`;
+
+      }
+
+      persistState();
+
+      showToast(`Segment set to ${segmentValue}. Tap "Load Segment Preset Examples" for tailored funnel prompts.`);
+
+    }
+
+
+
+    // Apply segment presets into Funnel fields
+
+    function applySegmentPreset(notify = false) {
+
+      const preset = SEGMENT_PRESETS[appState.segment] || SEGMENT_PRESETS['Food & Millets'];
+
+      appState.singleOffer = preset.singleOffer;
+
+      appState.tofuChannel = preset.tofuChannel;
+
+      appState.tofuMessage = preset.tofuMessage;
+
+      appState.tofuAction = preset.tofuAction;
+
+      appState.mofuChannel = preset.mofuChannel;
+
+      appState.mofuMessage = preset.mofuMessage;
+
+      appState.mofuAction = preset.mofuAction;
+
+      appState.bofuChannel = preset.bofuChannel;
+
+      appState.bofuMessage = preset.bofuMessage;
+
+      appState.bofuAction = preset.bofuAction;
+
+      syncUIWithState();
+
+      persistState();
+
+      if (notify) {
+
+        showToast(`Loaded ${appState.segment} funnel architecture.`);
+
+      }
+
+    }
+
+
+
+    // Format Indian Rupees cleanly
+
+    function formatINR(num) {
+
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+
+    }
+
+
+
+    // Update Budget Slider & 60/25/15 Split with ARIA valuetext
+
+    function updateBudget(val, shouldSave = true) {
+
+      const budget = Math.max(0, Math.min(10000, Number(val) || 0));
+
+      appState.monthlyBudget = budget;
+
+
+
+      const owned = Math.round(budget * 0.60);
+
+      const earned = Math.round(budget * 0.25);
+
+      const paid = budget - owned - earned;
+
+
+
+      const formattedTotal = formatINR(budget);
+
+      const formattedOwned = formatINR(owned);
+
+      const formattedEarned = formatINR(earned);
+
+      const formattedPaid = formatINR(paid);
+
+
+
+      document.getElementById('budgetDisplay').textContent = formattedTotal;
+
+      document.getElementById('ownedAmount').textContent = formattedOwned;
+
+      document.getElementById('earnedAmount').textContent = formattedEarned;
+
+      document.getElementById('paidAmount').textContent = formattedPaid;
+
+
+
+      const slider = document.getElementById('monthlyBudget');
+
+      const valueSummary = `${formattedTotal} per month: ${formattedOwned} Owned, ${formattedEarned} Earned, ${formattedPaid} Paid`;
+
+      if (slider) {
+
+        slider.setAttribute('aria-valuenow', String(budget));
+
+        slider.setAttribute('aria-valuetext', valueSummary);
+
+      }
+
+
+
+      const liveSummary = document.getElementById('budget-live-summary');
+
+      if (liveSummary) {
+
+        liveSummary.textContent = `Monthly budget ${valueSummary}.`;
+
+      }
+
+
+
+      if (shouldSave) persistState();
+
+    }
+
+
+
+    // WAI-ARIA Tab Navigation Switcher
+
+    function switchTab(tabIndex, shouldFocus = false) {
+
+      for (let i = 1; i <= 4; i++) {
+
+        const panel = document.getElementById(`tab-panel-${i}`);
+
+        const btn = document.getElementById(`tab-btn-${i}`);
+
+        if (i === tabIndex) {
+
+          panel.classList.remove('hidden');
+
+          panel.removeAttribute('hidden');
+
+          btn.className = 'tab-btn snap-tab whitespace-nowrap px-3.5 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-solarAmber text-obsidian';
+
+          btn.setAttribute('aria-selected', 'true');
+
+          btn.setAttribute('tabindex', '0');
+
+          if (shouldFocus) {
+
+            btn.focus();
+
+            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+          }
+
+        } else {
+
+          panel.classList.add('hidden');
+
+          panel.setAttribute('hidden', '');
+
+          btn.className = 'tab-btn snap-tab whitespace-nowrap px-3.5 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 bg-slateCard text-offWhite hover:text-solarAmber border border-slateBorder';
+
+          btn.setAttribute('aria-selected', 'false');
+
+          btn.setAttribute('tabindex', '-1');
+
+        }
+
+      }
+
+    }
+
+
+
+    // WAI-ARIA Left / Right / Home / End Keyboard Navigation for Tabs
+
+    function handleTabKeydown(event, currentIndex) {
+
+      let targetIndex = null;
+
+      if (event.key === 'ArrowRight') {
+
+        targetIndex = currentIndex === 4 ? 1 : currentIndex + 1;
+
+      } else if (event.key === 'ArrowLeft') {
+
+        targetIndex = currentIndex === 1 ? 4 : currentIndex - 1;
+
+      } else if (event.key === 'Home') {
+
+        targetIndex = 1;
+
+      } else if (event.key === 'End') {
+
+        targetIndex = 4;
+
+      }
+
+
+
+      if (targetIndex !== null) {
+
+        event.preventDefault();
+
+        switchTab(targetIndex, true);
+
+      }
+
+    }
+
+
+
+    // JSON Backup Export
+
+    function exportJSON() {
+
+      try {
+
+        const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(appState, null, 2));
+
+        const dlAnchor = document.createElement('a');
+
+        const safeName = (appState.businessName || 'apex-pragmatika').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+        dlAnchor.setAttribute('href', dataStr);
+
+        dlAnchor.setAttribute('download', `${safeName}-marketing-pnl-backup.json`);
+
+        document.body.appendChild(dlAnchor);
+
+        dlAnchor.click();
+
+        dlAnchor.remove();
+
+        showToast('Playbook progress exported as JSON backup.');
+
+      } catch (err) {
+
+        showToast('Unable to export JSON backup in this browser.');
+
+      }
+
+    }
+
+
+
+    // JSON Backup Import with Strict Schema Validation
+
+    function importJSON(event) {
+
+      const file = event.target.files && event.target.files[0];
+
+      if (!file) return;
+
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+
+        try {
+
+          const imported = JSON.parse(e.target.result);
+
+          if (!imported || typeof imported !== 'object' || Array.isArray(imported)) {
+
+            throw new Error('Malformed JSON structure');
+
+          }
+
+          const sanitizedImport = {};
+
+          Object.keys(DEFAULT_STATE).forEach((key) => {
+
+            if (Object.prototype.hasOwnProperty.call(imported, key)) {
+
+              const expectedType = typeof DEFAULT_STATE[key];
+
+              if (expectedType === 'boolean') {
+
+                sanitizedImport[key] = Boolean(imported[key]);
+
+              } else if (expectedType === 'number') {
+
+                const num = Number(imported[key]);
+
+                sanitizedImport[key] = Number.isFinite(num) ? Math.max(0, Math.min(10000, num)) : DEFAULT_STATE[key];
+
+              } else {
+
+                sanitizedImport[key] = sanitizeText(imported[key], '');
+
+              }
+
+            }
+
+          });
+
+          appState = { ...DEFAULT_STATE, ...sanitizedImport };
+
+          syncUIWithState();
+
+          persistState();
+
+          showToast('Playbook backup restored and validated successfully.');
+
+        } catch (err) {
+
+          showToast('Invalid JSON backup file. Please select a valid playbook backup.');
+
+        }
+
+      };
+
+      reader.readAsText(file);
+
+      event.target.value = '';
+
+    }
+
+
+
+    // Accessible Reset Modal Controls with Focus Trap & Escape Handling
+
+    function confirmResetModal() {
+
+      lastFocusedBeforeModal = document.activeElement;
+
+      const modal = document.getElementById('reset-modal');
+
+      modal.classList.remove('hidden');
+
+      const cancelBtn = document.getElementById('reset-cancel-btn');
+
+      if (cancelBtn) cancelBtn.focus();
+
+      document.addEventListener('keydown', handleModalKeydown);
+
+    }
+
+
+
+    function closeResetModal() {
+
+      const modal = document.getElementById('reset-modal');
+
+      modal.classList.add('hidden');
+
+      document.removeEventListener('keydown', handleModalKeydown);
+
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+
+        lastFocusedBeforeModal.focus();
+
+      }
+
+    }
+
+
+
+    function handleModalKeydown(e) {
+
+      if (e.key === 'Escape') {
+
+        e.preventDefault();
+
+        closeResetModal();
+
+        return;
+
+      }
+
+      if (e.key === 'Tab') {
+
+        const cancelBtn = document.getElementById('reset-cancel-btn');
+
+        const confirmBtn = document.getElementById('reset-confirm-btn');
+
+        if (e.shiftKey && document.activeElement === cancelBtn) {
+
+          e.preventDefault();
+
+          confirmBtn.focus();
+
+        } else if (!e.shiftKey && document.activeElement === confirmBtn) {
+
+          e.preventDefault();
+
+          cancelBtn.focus();
+
+        }
+
+      }
+
+    }
+
+
+
+    function performReset() {
+
+      appState = { ...DEFAULT_STATE };
+
+      syncUIWithState();
+
+      persistState();
+
+      closeResetModal();
+
+      showToast('Playbook reset to Ubuntu Consortium defaults.');
+
+    }
+
+
+
+    // Populate the Hidden Executive PDF DOM safely via textContent before rendering
+
+    function populatePDFTemplate() {
+
+      const preset = SEGMENT_PRESETS[appState.segment] || SEGMENT_PRESETS['Food & Millets'];
+
+
+
+      const today = new Date().toLocaleDateString('en-IN', {
+
+        day: '2-digit',
+
+        month: 'short',
+
+        year: 'numeric'
+
+      });
+
+
+
+      document.getElementById('pdf-date').textContent = today;
+
+      document.getElementById('pdf-businessName').textContent = sanitizeText(appState.businessName, 'Enterprise Playbook');
+
+      document.getElementById('pdf-founderName').textContent = sanitizeText(appState.founderName);
+
+      document.getElementById('pdf-segment').textContent = `${sanitizeText(appState.segment)} (${preset.anchor})`;
+
+      document.getElementById('pdf-city').textContent = sanitizeText(appState.cityLocation);
+
+
+
+      document.getElementById('pdf-singleOffer').textContent = sanitizeText(appState.singleOffer);
+
+      document.getElementById('pdf-tofuChannel').textContent = sanitizeText(appState.tofuChannel);
+
+      document.getElementById('pdf-tofuMessage').textContent = sanitizeText(appState.tofuMessage);
+
+      document.getElementById('pdf-tofuAction').textContent = sanitizeText(appState.tofuAction);
+
+
+
+      document.getElementById('pdf-mofuChannel').textContent = sanitizeText(appState.mofuChannel);
+
+      document.getElementById('pdf-mofuMessage').textContent = sanitizeText(appState.mofuMessage);
+
+      document.getElementById('pdf-mofuAction').textContent = sanitizeText(appState.mofuAction);
+
+
+
+      document.getElementById('pdf-bofuChannel').textContent = sanitizeText(appState.bofuChannel);
+
+      document.getElementById('pdf-bofuMessage').textContent = sanitizeText(appState.bofuMessage);
+
+      document.getElementById('pdf-bofuAction').textContent = sanitizeText(appState.bofuAction);
+
+
+
+      const budget = Number(appState.monthlyBudget) || 0;
+
+      const owned = Math.round(budget * 0.60);
+
+      const earned = Math.round(budget * 0.25);
+
+      const paid = budget - owned - earned;
+
+
+
+      document.getElementById('pdf-totalBudget').textContent = formatINR(budget);
+
+      document.getElementById('pdf-ownedAmt').textContent = formatINR(owned);
+
+      document.getElementById('pdf-earnedAmt').textContent = formatINR(earned);
+
+      document.getElementById('pdf-paidAmt').textContent = formatINR(paid);
+
+
+
+      document.getElementById('pdf-ownedAct').textContent = sanitizeText(appState.ownedAction);
+
+      document.getElementById('pdf-earnedAct').textContent = sanitizeText(appState.earnedAction);
+
+      document.getElementById('pdf-paidAct').textContent = sanitizeText(appState.paidAction);
+
+
+
+      document.getElementById('pdf-batchHowTo').textContent = sanitizeText(appState.batchHowTo);
+
+      document.getElementById('pdf-batchProof').textContent = sanitizeText(appState.batchProof);
+
+      document.getElementById('pdf-batchBTS').textContent = sanitizeText(appState.batchBTS);
+
+      document.getElementById('pdf-batchWhatsApp').textContent = sanitizeText(appState.batchWhatsApp);
+
+
+
+      document.getElementById('pdf-dataPoints').textContent = sanitizeText(appState.dataPointsList);
+
+      document.getElementById('pdf-dataStack').textContent = sanitizeText(appState.dataStackTool);
+
+
+
+      document.getElementById('pdf-segFirstTime').textContent = sanitizeText(appState.segFirstTime);
+
+      document.getElementById('pdf-segRepeat').textContent = sanitizeText(appState.segRepeat);
+
+      document.getElementById('pdf-segLapsed').textContent = sanitizeText(appState.segLapsed);
+
+
+
+      document.getElementById('pdf-metric').textContent = sanitizeText(appState.ownedMetric);
+
+      document.getElementById('pdf-owner').textContent = sanitizeText(appState.metricOwner);
+
+      document.getElementById('pdf-cadence').textContent = sanitizeText(appState.metricCadence);
+
+      document.getElementById('pdf-trigger').textContent = sanitizeText(appState.metricTrigger);
+
+
+
+      const checkKeys = ['dpdp1', 'dpdp2', 'dpdp3', 'cut1', 'cut2', 'cut3', 'cut4', 'keep1', 'keep2', 'keep3', 'keep4'];
+
+      const checkedCount = checkKeys.reduce((acc, k) => acc + (appState[k] ? 1 : 0), 0);
+
+      document.getElementById('pdf-audit-score').textContent = `DPDP & Cut/Keep Readiness: ${checkedCount}/${checkKeys.length} Checks`;
+
+
+
+      document.getElementById('pdf-plan30').textContent = sanitizeText(appState.plan30);
+
+      document.getElementById('pdf-plan60').textContent = sanitizeText(appState.plan60);
+
+      document.getElementById('pdf-plan90').textContent = sanitizeText(appState.plan90);
+
+    }
+
+
+
+    // Client-side Branded PDF Generator with Multi-Page Break Protection & Offline Print Fallback
+
+    async function exportBrandedPDF() {
+
+      populatePDFTemplate();
+
+      showToast('Compiling your branded Apex Pragmatika PDF playbook...');
+
+
+
+      const element = document.getElementById('pdf-document');
+
+      const safeBiz = (appState.businessName || 'Founder').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+      const filename = `Apex-Pragmatika-Playbook-${safeBiz}.pdf`;
+
+
+
+      if (typeof html2pdf !== 'undefined') {
+
+        const opt = {
+
+          margin: [12, 0, 12, 0],
+
+          filename: filename,
+
+          image: { type: 'jpeg', quality: 0.98 },
+
+          pagebreak: { mode: ['css', 'legacy'], avoid: '.pdf-card-guard' },
+
+          html2canvas: {
+
+            scale: 2,
+
+            useCORS: true,
+
+            backgroundColor: '#121216',
+
+            logging: false
+
+          },
+
+          jsPDF: {
+
+            unit: 'px',
+
+            format: [794, 1123],
+
+            orientation: 'portrait'
+
+          }
+
+        };
+
+
+
+        try {
+
+          await html2pdf().set(opt).from(element).save();
+
+          showToast('Branded PDF downloaded successfully!');
+
+        } catch (err) {
+
+          window.print();
+
+        }
+
+      } else {
+
+        window.print();
+
+      }
+
+    }
+
+
+
+    // Initialize on load
+
+    window.addEventListener('DOMContentLoaded', () => {
+
+      loadState();
+
+    });
+
+  </script>
+
+</body>
+
+</html>
