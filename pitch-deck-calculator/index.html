@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitch Deck Evaluation Calculator — Apex Pragmatika</title>
+<meta name="description" content="Free Tool by Apex Pragmatika (Build · Operate · Transfer). Local-first pitch deck triage by Surya, Fractional CMO. Benchmarks: Papermark.">
+<link rel="canonical" href="https://www.apexpragmatika.com/pitch-deck-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apex Pragmatika">
+<meta property="og:title" content="Pitch Deck Evaluation Calculator — Apex Pragmatika">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pitch Deck Evaluation Calculator — Apex Pragmatika">
+  <meta name="twitter:description" content="Free pitch deck triage tool. 6-dimension scored review, slide-by-slide critique, remediation plan. Local processing.">
+<meta property="og:description" content="Free Tool by Apex Pragmatika. Local-first pitch deck triage. Benchmarks: Papermark.">
+<meta property="og:url" content="https://www.apexpragmatika.com/pitch-deck-calculator/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pitch Deck Evaluation Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://www.apexpragmatika.com/pitch-deck-calculator/",
+  "author": {
+    "@type": "Person",
+    "name": "Surya",
+    "jobTitle": "Fractional CMO",
+    "sameAs": "https://www.linkedin.com/in/nsuryanarayanan/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Apex Pragmatika",
+    "url": "https://www.apexpragmatika.com/"
+  }
+}
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0D0E11;
+    --surface: #15171C;
+    --surface-2: #1D2028;
+    --purple: #6D28D9;
+    --lavender: #A78BFA;
+    --gold: #FACC15;
+    --champagne: #FDE047;
+    --text: #F4F4F6;
+    --muted: #9CA3AF;
+    --border: rgba(255, 255, 255, 0.10);
+    --border-gold: rgba(250, 204, 21, 0.36);
+    --bad: #EF4444;
+    --warn: #F59E0B;
+    --good: #10B981;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--lavender); text-decoration: none; }
+  a:hover { color: var(--champagne); text-decoration: underline; }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 16px 56px;
+  }
+
+  header.brand-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .brand-sub {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .brand-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .brand-meta strong { color: var(--text); font-size: 13px; }
+  .brand-links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .grid-main {
+    display: grid;
+    grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .grid-main > section { min-width: 0; }
+
+  @media (max-width: 960px) {
+    .grid-main { grid-template-columns: 1fr; }
+    .brand-meta { align-items: flex-start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--lavender);
+  }
+
+  .card h3 {
+    margin: 14px 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--champagne);
+  }
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 10px 0 4px;
+  }
+
+  .opt-note {
+    margin: 4px 0 0;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .opt-note strong { color: var(--champagne); font-weight: 600; }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="url"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 13px;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--lavender);
+  }
+
+  textarea {
+    min-height: 150px;
+    resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .dropzone {
+    border: 1px dashed var(--border-gold);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .dropzone.dragover {
+    border-color: var(--gold);
+    background: rgba(245, 158, 11, 0.08);
+  }
+
+  .dropzone strong { color: var(--champagne); display: block; margin-bottom: 4px; }
+  .dropzone span { color: var(--muted); font-size: 12px; display: block; }
+  .dropzone .secondary { font-size: 11px; margin-top: 4px; opacity: 0.85; }
+
+  .url-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+
+  @media (max-width: 540px) {
+    .row-2, .url-row { grid-template-columns: 1fr; }
+    .url-row button { width: 100%; }
+  }
+
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .btn-group.secondary-actions {
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  button {
+    appearance: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 13px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  button:hover { border-color: var(--lavender); }
+  button.primary { background: var(--purple); border-color: var(--purple); color: var(--text); }
+  button.primary:hover { background: #5B21B6; }
+  button.cta { background: var(--gold); border-color: var(--gold); color: #121216; }
+  button.cta:hover { background: var(--champagne); }
+
+  .status-box {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border-radius: 6px;
+    background: var(--bg);
+    border-left: 3px solid var(--lavender);
+    font-size: 12px;
+    color: var(--muted);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .status-box.warn { border-left-color: var(--gold); color: var(--text); }
+  .status-box.bad { border-left-color: var(--bad); color: var(--text); }
+
+  .verdict-banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .verdict-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .verdict-value {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--champagne);
+  }
+
+  .verdict-value.advance { color: var(--good); }
+  .verdict-value.revise { color: var(--champagne); }
+  .verdict-value.pass { color: var(--bad); }
+
+  .score-big { text-align: right; }
+  .score-big strong { font-size: 28px; line-height: 1; color: var(--text); }
+  .score-big span { display: block; font-size: 11px; color: var(--muted); }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 720px) {
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .kpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 12px;
+  }
+
+  .kpi .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .kpi .v { font-size: 15px; font-weight: 700; margin-top: 2px; color: var(--text); }
+  .kpi .v.flag { color: var(--bad); }
+  .kpi .v.ok { color: var(--good); }
+  .kpi .v.warn { color: var(--champagne); }
+
+  .context-line {
+    font-size: 12px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--lavender);
+  }
+
+  .score-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .score-ctrl input[type="range"] {
+    width: 78px;
+    accent-color: var(--gold);
+  }
+
+  .score-pill {
+    display: inline-block;
+    min-width: 28px;
+    text-align: center;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .override-note {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--champagne);
+    margin-top: 3px;
+  }
+
+  @media (max-width: 640px) {
+    table.scorecard thead { display: none; }
+    table.scorecard, table.scorecard tbody, table.scorecard tr, table.scorecard td {
+      display: block;
+      width: 100%;
+    }
+    table.scorecard tr {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    table.scorecard td {
+      border-bottom: none;
+      padding: 4px 0;
+    }
+    table.scorecard td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: 2px;
+    }
+    table.scorecard td:first-child::before { display: none; }
+  }
+
+  .audit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 720px) {
+    .audit-grid { grid-template-columns: 1fr; }
+  }
+
+  .audit-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 11px 12px;
+  }
+
+  .audit-box .title {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--lavender);
+  }
+
+  .tag.bad { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; }
+  .tag.warn { background: rgba(245, 158, 11, 0.18); color: var(--champagne); }
+  .tag.good { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; }
+
+  .slide-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+
+  .slide-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .slide-detail {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 3px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .slide-detail strong { color: var(--text); }
+
+  ol.plan-list {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+
+  ol.plan-list li {
+    margin-bottom: 8px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  .muted { color: var(--muted); }
+
+  footer.brand-footer {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--gold);
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .print-only-header,
+  .print-only-footer {
+    display: none;
+  }
+
+  @media (pointer: coarse) {
+    button, select, input[type="text"], input[type="number"], input[type="url"] {
+      min-height: 44px;
+    }
+    .score-ctrl input[type="range"] {
+      width: 112px;
+      height: 32px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    html, body {
+      background: #0D0E11 !important;
+      color: #F4F4F6 !important;
+      font-size: 11px;
+    }
+    .no-print { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    .grid-main { display: block; }
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: #15171C !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+    }
+    h2, h3 { break-after: avoid; }
+    .slide-item, .audit-box, .kpi, .verdict-banner {
+      break-inside: avoid;
+      background: #0D0E11 !important;
+    }
+    .print-only-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background: #15171C !important;
+      border-left: 4px solid #FACC15;
+      font-size: 11px;
+    }
+    .print-only-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      background: #15171C !important;
+      border-top: 2px solid #6D28D9;
+      font-size: 10.5px;
+      color: #9CA3AF;
+    }
+  }
+
+  .dpdp-bar {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: 16px;
+    z-index: 140;
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 20px 44px -16px rgba(0,0,0,0.72);
+  }
+  .dpdp-bar.hidden { display: none; }
+  .btn-cta-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 40px; padding: 8px 14px;
+    background: var(--gold); color: #121216; border: none; border-radius: 6px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.82rem; font-weight: 700; text-decoration: none; cursor: pointer;
+  }
+  .btn-outline {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 42px; padding: 8px 16px;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border-gold); border-radius: 6px;
+    font-family: Inter, sans-serif; font-size: 0.76rem; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--lavender); color: var(--lavender); }
+</style>
+
+  <!-- DPDP-Gated Google Tag Manager & GA4 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.apLoadAnalytics = function () {
+      if (window.__apAnalyticsLoaded) return;
+      window.__apAnalyticsLoaded = true;
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l !== 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-553T8B5G');
+      var gs = document.createElement('script');
+      gs.async = true;
+      gs.src = 'https://www.googletagmanager.com/gtag/js?id=G-C48YRX7BEC';
+      document.head.appendChild(gs);
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-C48YRX7BEC', { anonymize_ip: true });
+    };
+    try {
+      if (localStorage.getItem('ap_dpdp_consent') === 'granted') {
+        window.apLoadAnalytics();
+      }
+    } catch (e) {}
+  </script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Pitch Deck Evaluation Calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A free, browser-local tool that evaluates a startup pitch deck across 6 dimensions — Hook, Team, Market, Traction, Unit Economics, and Architecture — with stage-specific weights. It produces a verdict (Advance / Revise / Reject), a weighted score, KPIs, slide-by-slide critiques, and a top-3 remediation plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to upload my deck to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The calculator processes your deck entirely in your browser. PPTX/PDF/DOCX/TXT/MD files are parsed client-side and never leave your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What deck formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PPTX, PDF, DOCX, TXT, and MD. You can also paste text directly or provide a URL."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the 6 evaluation dimensions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hook (opening clarity), Team (founder-market fit and credibility), Market (size, timing, competition), Traction (evidence of demand), Unit Economics (unit viability and path to profitability), and Architecture (story structure and slide logic)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the verdict mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Advance = the deck is ready for investor meetings. Revise = fix the flagged items and resubmit. Reject = fundamental issues that require a rebuild."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a substitute for professional review?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It's a triage tool that surfaces high-attention issues and a remediation plan. Use it as a first pass, then get expert review for final decisions."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<div class="wrap">
+  <div class="print-only-header">
+    <div><strong style="color:#FACC15;">APEX PRAGMATIKA</strong> — Free Tools // Pitch Deck Diagnostic (Benchmarks: Papermark)</div>
+    <div><strong>Surya</strong>, Fractional CMO | https://www.apexpragmatika.com/?utm_source=pitch-deck-calculator&amp;utm_medium=pdf&amp;utm_campaign=apex-pragmatika&amp;utm_content=header</div>
+  </div>
+
+  <header class="brand-header no-print">
+    <div>
+      <div class="brand-kicker">Free Tools // Build · Operate · Transfer</div>
+      <h1>Pitch Deck Evaluation Calculator</h1>
+      <p class="brand-sub">Investor reading benchmarks sourced from Papermark: 10-second filter, ~77-second median review, 12-slide ceiling, high-dwell anchors.</p>
+    </div>
+    <div class="brand-meta">
+      <strong>Surya — Fractional CMO, Apex Pragmatika</strong>
+      <div class="brand-links">
+        <a href="https://www.apexpragmatika.com/?utm_source=pitch-deck-calculator&amp;utm_medium=web&amp;utm_campaign=apex-pragmatika&amp;utm_content=header" target="_blank" rel="noopener">www.apexpragmatika.com</a>
+        <a href="https://www.linkedin.com/in/nsuryanarayanan/?utm_source=pitch-deck-calculator&amp;utm_medium=web&amp;utm_campaign=apex-pragmatika&amp;utm_content=header" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://cal.com/surya-narayanan-vrchasv/30min?utm_source=pitch-deck-calculator&amp;utm_medium=web&amp;utm_campaign=apex-pragmatika&amp;utm_content=header" target="_blank" rel="noopener">Book a free call</a>
+      </div>
+      <a href="https://www.apexpragmatika.substack.com" target="_blank" rel="noopener">Substack ↗</a>
+      <a href="mailto:surya@apexpragmatika.com" target="_blank" rel="noopener">Email</a>
+    </div>
+  
+      <p style="margin:8px 0 0;"><a class="route-link" href="/free-marketing-tools/">← All free tools</a></p></header>
+
+  <div class="grid-main">
+    <section class="no-print">
+      <div class="card">
+        <h2>1. Ingest Deck or URL</h2>
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload pitch deck">
+          <strong>Drop PPTX, PDF, DOCX, TXT, or MD</strong>
+          <span>Parsed locally in browser. Zero server upload.</span>
+          <span class="secondary">Legacy .ppt / .doc accepted, but noisy — export .pptx first.</span>
+          <input id="fileInput" type="file" accept=".pptx,.ppt,.pdf,.docx,.doc,.txt,.md" hidden>
+        </div>
+
+        <label for="deckUrl">Deck URL (direct .pdf / .pptx or hosted link)</label>
+        <div class="url-row">
+          <input id="deckUrl" type="url" placeholder="https://...">
+          <button id="fetchUrlBtn" type="button">Inspect URL</button>
+        </div>
+        <div id="urlHint" class="opt-note">DocSend, Google Slides, Figma, Canva, and Notion block browser reads — export <strong>.pptx</strong> (cleanest slide breaks) or <strong>.pdf</strong>.</div>
+
+        <div id="ingestStatus" class="status-box" role="status" aria-live="polite">Ready. Drop a file, paste slides separated by "---", or click Sample.</div>
+      </div>
+
+      <div class="card">
+        <h2>2. Deal Parameters</h2>
+        <label for="startupName">Company / Deck Name</label>
+        <input id="startupName" type="text" placeholder="e.g., Acme Telemetry">
+
+        <div class="row-2">
+          <div>
+            <label for="stage">Company Stage</label>
+            <select id="stage">
+              <option value="Pre-Seed">Pre-Seed</option>
+              <option value="Seed">Seed</option>
+              <option value="Pre-Series A" selected>Pre-Series A</option>
+              <option value="Series A">Series A</option>
+              <option value="Series B+">Series B+</option>
+            </select>
+          </div>
+          <div>
+            <label for="sector">Industry Sector</label>
+            <select id="sector">
+              <option value="Enterprise SaaS">Enterprise SaaS</option>
+              <option value="B2B FinTech">B2B FinTech</option>
+              <option value="AI Infra/Models">AI Infra/Models</option>
+              <option value="DeepTech/Hardware">DeepTech/Hardware</option>
+              <option value="Bio/HealthTech">Bio/HealthTech</option>
+              <option value="Consumer">Consumer</option>
+            </select>
+          </div>
+        </div>
+        <div id="stageWeightsNote" class="opt-note"></div>
+        <div id="sectorImpactNote" class="opt-note"></div>
+
+        <div class="row-2">
+          <div>
+            <label for="region">Geographic Region</label>
+            <input id="region" type="text" value="India / South Asia">
+          </div>
+          <div>
+            <label for="slideCount">Core Slide Count</label>
+            <input id="slideCount" type="number" min="1" max="80" placeholder="Auto">
+          </div>
+        </div>
+        <div id="slideCountImpactNote" class="opt-note"></div>
+
+        <label for="roundTerms">Target Round Size &amp; Terms</label>
+        <input id="roundTerms" type="text" placeholder="e.g., $2.5M bridge / $4M Series A">
+
+        <label for="reviewer">Reviewer Perspective</label>
+        <select id="reviewer">
+          <option value="Generalist Early-Stage Partner">Generalist Early-Stage Partner</option>
+          <option value="Specialist Sector VC" selected>Specialist Sector VC</option>
+          <option value="Growth Associate">Growth Associate</option>
+          <option value="Angel Syndicate Lead">Angel Syndicate Lead</option>
+        </select>
+        <div class="opt-note">Context label only — shown in header and brief; does not alter weights.</div>
+
+        <label for="deckText">Extracted / Pasted Slide Content</label>
+        <textarea id="deckText" placeholder="Slide 1: Company — buyer, workflow, outcome&#10;---&#10;Slide 2: Team — prior outcomes, domain edge&#10;---&#10;Slide 3: Traction — ARR, NDR, paid logos..."></textarea>
+        <div class="opt-note">Updates 350ms after edits. Manual slider overrides stay intact until you click <strong>Reset overrides</strong>.</div>
+
+        <div class="btn-group">
+          <button id="pdfBtn" class="cta" type="button">Export PDF</button>
+          <button id="copyBriefBtn" class="primary" type="button">Copy founder brief</button>
+          <button id="resetOverridesBtn" type="button">Reset overrides</button>
+        </div>
+        <div class="opt-note">In print dialog, enable <strong>Background graphics</strong> so dark surfaces export intact.</div>
+
+        <div class="btn-group secondary-actions">
+          <button id="evalBtn" type="button">Re-score now</button>
+          <button id="sampleBtn" type="button">Sample (fictional)</button>
+          <button id="clearBtn" type="button">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="reportRoot">
+      <div class="card">
+        <h2>Executive Summary &amp; Kill-Switch Signals</h2>
+        <div id="contextLine" class="muted context-line"></div>
+
+        <div class="verdict-banner">
+          <div>
+            <div class="verdict-label">Triage Verdict</div>
+            <div id="verdictValue" class="verdict-value" aria-live="polite">Awaiting Input</div>
+          </div>
+          <div class="score-big">
+            <strong id="weightedScore">0.0</strong>
+            <span>Stage-Weighted / 10</span>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi">
+            <div class="k">Slide Count</div>
+            <div id="kpiSlides" class="v">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Est. Completion</div>
+            <div id="kpiCompletion" class="v">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k">First 3 Slides</div>
+            <div id="kpiFirst3" class="v">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Ask Placement</div>
+            <div id="kpiAsk" class="v">—</div>
+          </div>
+        </div>
+
+        <h3>The 10-Second Takeaway</h3>
+        <p id="tenSecTakeaway" style="margin:0;">Drop a deck, paste slides, or load the fictional sample.</p>
+
+        <h3>Primary Red Flag (Deal-Breaker)</h3>
+        <p id="redFlag" style="margin:0;">None computed yet.</p>
+      </div>
+
+      <div class="card">
+        <h2>Quantitative Scorecard (1–10)</h2>
+        <p class="muted" style="margin:0 0 10px; font-size:12px;">Text checks are rough defaults. Drag sliders for partner judgment. Advance requires <strong>&gt;=7.6</strong> weighted, <strong>Traction &gt;=6</strong>, and <strong>Unit Economics &gt;=6</strong> at Series A+.</p>
+        <div class="table-scroll">
+          <table class="scorecard">
+            <thead>
+              <tr>
+                <th>Evaluation Dimension</th>
+                <th>Score</th>
+                <th>Weight</th>
+                <th>Benchmark / Expectation</th>
+                <th>Critical Deficit</th>
+              </tr>
+            </thead>
+            <tbody id="scorecardBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>High-Attention Slide Audits &amp; Sector Check</h2>
+        <div id="auditGrid" class="audit-grid"></div>
+        <h3>Sector &amp; Stage Calibration</h3>
+        <div id="calibrationBox" class="status-box" style="margin-top:4px;">—</div>
+      </div>
+
+      <div class="card">
+        <h2>Slide-by-Slide Critical Dissection</h2>
+        <div id="slideDissection" class="muted">No slides parsed.</div>
+      </div>
+
+      <div class="card">
+        <h2>Remediation Action Plan (Top 3 Levers)</h2>
+        <ol id="remediationList" class="plan-list"></ol>
+      </div>
+    </section>
+  </div>
+
+  <footer class="brand-footer no-print">
+    <div><strong style="color:#F4F4F6;">Surya</strong> — Fractional CMO, <strong style="color:#FACC15;">Apex Pragmatika</strong> · Build · Operate · Transfer · Benchmarks: Papermark</div>
+    <div class="brand-links">
+      <a href="https://www.apexpragmatika.com/?utm_source=pitch-deck-calculator&amp;utm_medium=web&amp;utm_campaign=apex-pragmatika&amp;utm_content=footer" target="_blank" rel="noopener">www.apexpragmatika.com</a>
+      <a href="https://www.linkedin.com/in/nsuryanarayanan/?utm_source=pitch-deck-calculator&amp;utm_medium=web&amp;utm_campaign=apex-pragmatika&amp;utm_content=footer" target="_blank" rel="noopener">linkedin.com/in/nsuryanarayanan</a>
+      <a href="https://cal.com/surya-narayanan-vrchasv/30min?utm_source=pitch-deck-calculator&amp;utm_medium=web&amp;utm_campaign=apex-pragmatika&amp;utm_content=footer" target="_blank" rel="noopener">Book a free call</a>
+    </div>
+  
+    <div style="margin-top:12px;"><a class="route-link" href="/">Home</a> · <a class="route-link" href="/free-marketing-tools/">All free tools</a></div>
+  </footer>
+
+  <div class="print-only-footer">
+    <span>Surya | Fractional CMO | Apex Pragmatika | https://www.apexpragmatika.com/?utm_source=pitch-deck-calculator&amp;utm_medium=pdf&amp;utm_campaign=apex-pragmatika&amp;utm_content=footer</span>
+    <span>Benchmarks: Papermark</span>
+    <span>https://www.linkedin.com/in/nsuryanarayanan/?utm_source=pitch-deck-calculator&amp;utm_medium=pdf&amp;utm_campaign=apex-pragmatika&amp;utm_content=footer | https://cal.com/surya-narayanan-vrchasv/30min?utm_source=pitch-deck-calculator&amp;utm_medium=pdf&amp;utm_campaign=apex-pragmatika&amp;utm_content=footer</span>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DIMENSIONS = [
+    { id: "hook", label: "Hook & First 3 Slides", bench: "High clarity + immediate proof" },
+    { id: "team", label: "Team Credibility", bench: "Unfair advantage stated in <5s" },
+    { id: "market", label: "Market & Problem Urgency", bench: "Specific, quantified pain point" },
+    { id: "traction", label: "Traction / Velocity", bench: "Verified signal vs. vanity metrics" },
+    { id: "economics", label: "Unit Economics & Financials", bench: "Defensible margins & burn logic" },
+    { id: "architecture", label: "Deck Architecture (Length/Flow)", bench: "9–14 slides, zero narrative bloat" }
+  ];
+
+  const STAGE_WEIGHTS = {
+    "Pre-Seed":     { hook: 0.16, team: 0.28, market: 0.20, traction: 0.14, economics: 0.08, architecture: 0.14 },
+    "Seed":         { hook: 0.16, team: 0.24, market: 0.18, traction: 0.18, economics: 0.10, architecture: 0.14 },
+    "Pre-Series A": { hook: 0.15, team: 0.18, market: 0.14, traction: 0.22, economics: 0.19, architecture: 0.12 },
+    "Series A":     { hook: 0.14, team: 0.14, market: 0.12, traction: 0.24, economics: 0.24, architecture: 0.12 },
+    "Series B+":    { hook: 0.12, team: 0.12, market: 0.10, traction: 0.26, economics: 0.28, architecture: 0.12 }
+  };
+
+  const SECTOR_NOTES = {
+    "Enterprise SaaS": "Isolate NDR, sales cycle length, and channel repeatability from founder-led heroics.",
+    "B2B FinTech": "Separate take-rate revenue from pass-through volume; verify compliance and loss rates.",
+    "AI Infra/Models": "Refute thin-wrapper risk; disclose inference gross margin and proprietary data access.",
+    "DeepTech/Hardware": "Show regulatory path, IP defensibility, and technical de-risking gates.",
+    "Bio/HealthTech": "State clinical/regulatory milestones, reimbursement path, and non-dilutive capital.",
+    "Consumer": "Show cohort retention, organic vs. paid mix, and contribution margin after fulfillment."
+  };
+
+  const BLOCKED_HOSTS = [
+    { match: "docsend", hint: "DocSend blocks browser reads. Export PDF or copy slide text." },
+    { match: "docs.google.com", hint: "Google Slides/Docs blocks browser reads. File -> Download -> .pptx for clean slide breaks." },
+    { match: "figma", hint: "Figma blocks browser reads. Export PDF or paste slide text." },
+    { match: "canva", hint: "Canva blocks browser reads. Download .pptx (preferred) or PDF." },
+    { match: "pitch.com", hint: "Pitch blocks browser reads. Export PDF or paste slide text." },
+    { match: "notion", hint: "Notion blocks browser reads. Export Markdown/PDF or paste text." }
+  ];
+
+  const state = {
+    sourceLabel: "No deck loaded",
+    manualScores: {},
+    lastEval: null,
+    debounceId: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function setStatus(msg, tone = "") {
+    const el = $("ingestStatus");
+    el.textContent = msg;
+    el.className = "status-box" + (tone ? " " + tone : "");
+  }
+
+  function clamp(n, min, max) {
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function readU16(view, off) { return view.getUint16(off, true); }
+  function readU32(view, off) { return view.getUint32(off, true); }
+
+  async function inflateBytes(bytes, format) {
+    if (typeof DecompressionStream === "undefined") {
+      throw new Error("Browser lacks DecompressionStream.");
+    }
+    const ds = new DecompressionStream(format);
+    const writer = ds.writable.getWriter();
+    writer.write(bytes);
+    writer.close();
+    const out = await new Response(ds.readable).arrayBuffer();
+    return new Uint8Array(out);
+  }
+
+  async function unzipEntries(arrayBuffer) {
+    const bytes = new Uint8Array(arrayBuffer);
+    const view = new DataView(arrayBuffer);
+    let eocd = -1;
+    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+      if (readU32(view, i) === 0x06054b50) {
+        eocd = i;
+        break;
+      }
+    }
+    if (eocd < 0) throw new Error("ZIP central directory not found.");
+    const cdOffset = readU32(view, eocd + 16);
+    const cdCount = readU16(view, eocd + 10);
+    const dec = new TextDecoder("utf-8", { fatal: false });
+    const entries = {};
+    let ptr = cdOffset;
+    for (let i = 0; i < cdCount; i++) {
+      if (readU32(view, ptr) !== 0x02014b50) break;
+      const method = readU16(view, ptr + 10);
+      const compSize = readU32(view, ptr + 20);
+      const nameLen = readU16(view, ptr + 28);
+      const extraLen = readU16(view, ptr + 30);
+      const commentLen = readU16(view, ptr + 32);
+      const localOff = readU32(view, ptr + 42);
+      const name = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+      ptr += 46 + nameLen + extraLen + commentLen;
+
+      if (readU32(view, localOff) !== 0x04034b50) continue;
+      const lNameLen = readU16(view, localOff + 26);
+      const lExtraLen = readU16(view, localOff + 28);
+      const dataStart = localOff + 30 + lNameLen + lExtraLen;
+      const slice = bytes.subarray(dataStart, dataStart + compSize);
+      if (method === 0) entries[name] = slice;
+      else if (method === 8) entries[name] = await inflateBytes(slice, "deflate-raw");
+    }
+    return entries;
+  }
+
+  function xmlTextRuns(xmlStr, tagLocalName) {
+    const doc = new DOMParser().parseFromString(xmlStr, "application/xml");
+    const nodes = doc.getElementsByTagName("*");
+    const out = [];
+    for (let i = 0; i < nodes.length; i++) {
+      if (nodes[i].localName === tagLocalName) {
+        const t = (nodes[i].textContent || "").trim();
+        if (t) out.push(t);
+      }
+    }
+    return out;
+  }
+
+  function orderedPptxSlides(entries, dec) {
+    const lowerMap = {};
+    Object.keys(entries).forEach((k) => { lowerMap[k.toLowerCase()] = k; });
+    const presKey = lowerMap["ppt/presentation.xml"];
+    const relsKey = lowerMap["ppt/_rels/presentation.xml.rels"];
+    if (presKey && relsKey) {
+      const relDoc = new DOMParser().parseFromString(dec.decode(entries[relsKey]), "application/xml");
+      const relNodes = relDoc.getElementsByTagName("*");
+      const ridToTarget = {};
+      for (let i = 0; i < relNodes.length; i++) {
+        if (relNodes[i].localName === "Relationship") {
+          const id = relNodes[i].getAttribute("Id");
+          const target = relNodes[i].getAttribute("Target") || "";
+          if (id && target) {
+            const norm = target.startsWith("/") ? target.slice(1) : `ppt/${target.replace(/^\.\//, "")}`;
+            ridToTarget[id] = lowerMap[norm.toLowerCase()];
+          }
+        }
+      }
+      const presDoc = new DOMParser().parseFromString(dec.decode(entries[presKey]), "application/xml");
+      const presNodes = presDoc.getElementsByTagName("*");
+      const ordered = [];
+      for (let i = 0; i < presNodes.length; i++) {
+        if (presNodes[i].localName === "sldId") {
+          const rid = presNodes[i].getAttribute("r:id") || presNodes[i].getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+          if (rid && ridToTarget[rid]) ordered.push(ridToTarget[rid]);
+        }
+      }
+      if (ordered.length) return ordered;
+    }
+    return Object.keys(entries)
+      .filter((k) => /^ppt\/slides\/slide\d+\.xml$/i.test(k))
+      .sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
+  }
+
+  async function parsePptx(buf) {
+    const entries = await unzipEntries(buf);
+    const dec = new TextDecoder("utf-8", { fatal: false });
+    const slideKeys = orderedPptxSlides(entries, dec);
+    if (!slideKeys.length) throw new Error("No slide XML found in PPTX.");
+    const slides = slideKeys.map((k, idx) => {
+      const texts = xmlTextRuns(dec.decode(entries[k]), "t");
+      return `Slide ${idx + 1}: ${texts.join(" | ") || "[No extractable text — likely image-only]"}`;
+    });
+    return { text: slides.join("\n---\n"), count: slides.length, note: `Extracted ${slides.length} slides in deck order from PPTX.` };
+  }
+
+  async function parseDocx(buf) {
+    const entries = await unzipEntries(buf);
+    const key = Object.keys(entries).find((k) => k.toLowerCase() === "word/document.xml");
+    if (!key) throw new Error("word/document.xml missing.");
+    const dec = new TextDecoder("utf-8", { fatal: false });
+    const doc = new DOMParser().parseFromString(dec.decode(entries[key]), "application/xml");
+    const nodes = doc.getElementsByTagName("*");
+    const paras = [];
+    for (let i = 0; i < nodes.length; i++) {
+      if (nodes[i].localName === "p") {
+        const t = (nodes[i].textContent || "").replace(/\s+/g, " ").trim();
+        if (t) paras.push(t);
+      }
+    }
+    const chunks = [];
+    for (let i = 0; i < paras.length; i += 4) {
+      chunks.push(`Slide ${chunks.length + 1}: ${paras.slice(i, i + 4).join(" | ")}`);
+    }
+    return {
+      text: chunks.join("\n---\n"),
+      count: chunks.length || 1,
+      note: `Extracted ${paras.length} DOCX paragraphs into ${chunks.length || 1} blocks. Verify actual slide count.`
+    };
+  }
+
+  function decodePdfLiteral(s) {
+    return s
+      .replace(/\\n/g, " ")
+      .replace(/\\r/g, " ")
+      .replace(/\\t/g, " ")
+      .replace(/\\\(/g, "(")
+      .replace(/\\\)/g, ")")
+      .replace(/\\\\/g, "\\");
+  }
+
+  function extractPdfOperators(streamText) {
+    const tokens = [];
+    const tjRegex = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*Tj/g;
+    let m;
+    while ((m = tjRegex.exec(streamText)) !== null) {
+      const clean = decodePdfLiteral(m[1]).trim();
+      if (clean) tokens.push(clean);
+    }
+    const arrRegex = /\[([\s\S]*?)\]\s*TJ/g;
+    while ((m = arrRegex.exec(streamText)) !== null) {
+      const inner = m[1];
+      const partRegex = /\(([^()\\]*(?:\\.[^()\\]*)*)\)/g;
+      let pm;
+      let word = "";
+      while ((pm = partRegex.exec(inner)) !== null) {
+        word += decodePdfLiteral(pm[1]);
+      }
+      if (word.trim()) tokens.push(word.trim());
+    }
+    return tokens.join(" ").replace(/\s+/g, " ").trim();
+  }
+
+  async function parsePdf(buf) {
+    const bytes = new Uint8Array(buf);
+    const latin = new TextDecoder("latin1").decode(bytes);
+    if (/\/Encrypt\b/.test(latin)) {
+      throw new Error("PDF is encrypted. Export an unlocked PDF or paste slide text.");
+    }
+    const pageMatches = latin.match(/\/Type\s*\/Page\b(?!s)/g);
+    const pageCount = pageMatches ? pageMatches.length : 0;
+
+    const extracted = [];
+    let pos = 0;
+    while (pos < bytes.length) {
+      const sIdx = latin.indexOf("stream", pos);
+      if (sIdx < 0) break;
+      const dictWindow = latin.slice(Math.max(0, sIdx - 320), sIdx);
+      let dataStart = sIdx + 6;
+      if (bytes[dataStart] === 0x0d && bytes[dataStart + 1] === 0x0a) dataStart += 2;
+      else if (bytes[dataStart] === 0x0a || bytes[dataStart] === 0x0d) dataStart += 1;
+      const eIdx = latin.indexOf("endstream", dataStart);
+      if (eIdx < 0) break;
+      let raw = bytes.subarray(dataStart, eIdx);
+      while (raw.length && (raw[raw.length - 1] === 0x0a || raw[raw.length - 1] === 0x0d)) {
+        raw = raw.subarray(0, raw.length - 1);
+      }
+      pos = eIdx + 9;
+
+      let decoded = "";
+      if (/\/FlateDecode\b/.test(dictWindow)) {
+        try {
+          decoded = new TextDecoder("latin1").decode(await inflateBytes(raw, "deflate"));
+        } catch {
+          try {
+            decoded = new TextDecoder("latin1").decode(await inflateBytes(raw, "deflate-raw"));
+          } catch {
+            continue;
+          }
+        }
+      } else if (!/\/DCTDecode|\/JPXDecode|\/CCITTFaxDecode/.test(dictWindow)) {
+        decoded = new TextDecoder("latin1").decode(raw);
+      }
+      if (!decoded) continue;
+      const txt = extractPdfOperators(decoded);
+      if (txt.length > 6) extracted.push(txt);
+    }
+
+    if (!extracted.length) {
+      return {
+        text: "",
+        count: pageCount || "",
+        note: `Detected ${pageCount || "unknown"} PDF pages, but zero plain text streams (scanned slides or CID/CMap fonts). Export PPTX or paste text.`,
+        tone: "warn"
+      };
+    }
+
+    return {
+      text: extracted.map((t, i) => `Slide ${i + 1}: ${t}`).join("\n---\n"),
+      count: pageCount || extracted.length,
+      note: `Extracted ${extracted.length} text streams (${pageCount || extracted.length} pages). Verify slide breaks.`
+    };
+  }
+
+  function parseLegacyBinary(buf, ext) {
+    const bytes = new Uint8Array(buf);
+    const runs = [];
+    let cur = "";
+    for (let i = 0; i + 1 < bytes.length; i += 2) {
+      const code = bytes[i] | (bytes[i + 1] << 8);
+      if ((code >= 32 && code <= 126) || code === 9) {
+        cur += String.fromCharCode(code);
+      } else {
+        if (cur.trim().length >= 16) runs.push(cur.replace(/\s+/g, " ").trim());
+        cur = "";
+      }
+    }
+    const dedup = Array.from(new Set(runs)).slice(0, 120);
+    if (!dedup.length) {
+      throw new Error(`Legacy .${ext} binary yielded no readable text. Save as .pptx/.docx and re-upload.`);
+    }
+    const slides = [];
+    for (let i = 0; i < dedup.length; i += 3) {
+      slides.push(`Slide ${slides.length + 1}: ${dedup.slice(i, i + 3).join(" | ")}`);
+    }
+    return {
+      text: slides.join("\n---\n"),
+      count: slides.length,
+      note: `Legacy .${ext} binary extraction is noisy. Export .pptx or .docx for clean slide breaks.`,
+      tone: "warn"
+    };
+  }
+
+  function parseSlides(raw) {
+    const text = (raw || "").trim();
+    if (!text) return [];
+    let blocks;
+    if (/^\s*---+\s*$/m.test(text)) {
+      blocks = text.split(/^\s*---+\s*$/m).map((s) => s.trim()).filter(Boolean);
+    } else {
+      const markerSplit = text.split(/(?=^\s*Slide\s+\d+\s*[:\-])/im).map((s) => s.trim()).filter(Boolean);
+      blocks = markerSplit.length > 1 ? markerSplit : text.split(/\n{2,}/).map((s) => s.trim()).filter(Boolean);
+    }
+    return blocks.map((b, i) => {
+      const m = b.match(/^\s*Slide\s+(\d+)\s*[:\-]/i);
+      return { num: m ? Number(m[1]) : i + 1, text: b };
+    });
+  }
+
+  async function handleFile(file) {
+    if (!file) return;
+    const ext = (file.name.split(".").pop() || "").toLowerCase();
+    state.manualScores = {};
+    state.sourceLabel = file.name;
+    if (!$("startupName").value.trim()) {
+      $("startupName").value = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+    }
+    try {
+      const buf = await file.arrayBuffer();
+      let res;
+      if (ext === "pptx") res = await parsePptx(buf);
+      else if (ext === "docx") res = await parseDocx(buf);
+      else if (ext === "pdf") res = await parsePdf(buf);
+      else if (ext === "ppt" || ext === "doc") res = parseLegacyBinary(buf, ext);
+      else if (ext === "txt" || ext === "md") {
+        const text = new TextDecoder("utf-8", { fatal: false }).decode(buf);
+        res = { text, count: parseSlides(text).length, note: `Loaded ${file.name}.` };
+      } else {
+        throw new Error(`Unsupported .${ext}. Use PPTX, PDF, DOCX, PPT, DOC, TXT, or MD.`);
+      }
+      if (res.text) $("deckText").value = res.text;
+      if (res.count) $("slideCount").value = res.count;
+      setStatus(res.note, res.tone || "");
+      runEvaluation();
+    } catch (err) {
+      setStatus(err.message || "File parsing failed.", "bad");
+    }
+  }
+
+  function updateUrlHint() {
+    const val = $("deckUrl").value.trim().toLowerCase();
+    const hit = BLOCKED_HOSTS.find((h) => val.includes(h.match));
+    $("urlHint").textContent = hit
+      ? hit.hint
+      : "DocSend, Google Slides, Figma, Canva, and Notion block browser reads — export .pptx (cleanest slide breaks) or .pdf.";
+  }
+
+  async function inspectUrl() {
+    const rawUrl = $("deckUrl").value.trim();
+    if (!rawUrl) {
+      setStatus("Enter a URL first.", "warn");
+      return;
+    }
+    let parsed;
+    try {
+      parsed = new URL(rawUrl);
+    } catch {
+      setStatus("Invalid URL.", "bad");
+      return;
+    }
+    state.manualScores = {};
+    state.sourceLabel = parsed.hostname;
+    const host = parsed.hostname.toLowerCase();
+    const hit = BLOCKED_HOSTS.find((h) => host.includes(h.match));
+    const hostHint = hit ? hit.hint : "Direct fetch attempted.";
+
+    try {
+      const resp = await fetch(rawUrl, { mode: "cors" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const ct = (resp.headers.get("content-type") || "").toLowerCase();
+      if (ct.includes("pdf")) {
+        const res = await parsePdf(await resp.arrayBuffer());
+        if (res.text) $("deckText").value = res.text;
+        if (res.count) $("slideCount").value = res.count;
+        setStatus(`Fetched PDF from ${parsed.hostname}. ${res.note}`, res.tone || "");
+        runEvaluation();
+        return;
+      }
+      if (ct.includes("presentationml")) {
+        const res = await parsePptx(await resp.arrayBuffer());
+        $("deckText").value = res.text;
+        $("slideCount").value = res.count;
+        setStatus(`Fetched PPTX from ${parsed.hostname}. ${res.note}`);
+        runEvaluation();
+        return;
+      }
+      const text = await resp.text();
+      const stripped = text.replace(/<script[\s\S]*?<\/script>/gi, " ")
+        .replace(/<style[\s\S]*?<\/style>/gi, " ")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (stripped.length > 60) {
+        $("deckText").value = stripped.slice(0, 18000);
+        setStatus(`Fetched text from ${parsed.hostname}. Split slides with "---" before trusting slide-count scores.`, "warn");
+        runEvaluation();
+      } else {
+        setStatus(hostHint, "warn");
+      }
+    } catch {
+      setStatus(`Browser CORS blocked ${parsed.hostname}. ${hostHint}`, "warn");
+    }
+  }
+
+  function estCompletionRate(n) {
+    if (n <= 12) return Math.round(68 - n * 1.5);
+    if (n <= 16) return Math.round(50 - (n - 12) * 2.5);
+    if (n <= 25) return Math.round(40 - (n - 16) * 1.2);
+    return Math.max(12, Math.round(29 - (n - 25) * 0.7));
+  }
+
+  function classifySlide(text, idx, total) {
+    const low = text.toLowerCase();
+    if (idx === 0) return "Cover";
+    if (/(founder|ceo|cto|coo|ex-|years in|built|team)/.test(low)) return "Team";
+    if (/(arr|mrr|gmv|ndr|nrr|churn|growth|pilot|loi|customers|retention|revenue)/.test(low)) return "Traction";
+    if (/(cac|ltv|gross margin|payback|burn|runway|ebitda|unit economics)/.test(low)) return "Financials & Unit Economics";
+    if (/(raising|ask|use of funds|valuation|post-money|safe|priced|runway)/.test(low)) return "Ask & Use of Funds";
+    if (/(tam|sam|som|market|billion)/.test(low)) return "Market";
+    if (/(problem|pain|cost of|wasted|manual|broken)/.test(low)) return "Problem";
+    if (/(competit|incumbent|moat|why us|matrix)/.test(low)) return "Competition";
+    if (/(product|workflow|architecture|api|demo)/.test(low)) return "Product";
+    if (idx === total - 1 && /(raise|raising|contact|thank)/.test(low)) return "Closing / Ask";
+    return "Narrative";
+  }
+
+  function firstMatch(text, regex, fallback) {
+    const m = text.match(regex);
+    return m ? m[0] : fallback;
+  }
+
+  function evaluateDeck() {
+    const entries = parseSlides($("deckText").value);
+    const stage = $("stage").value;
+    const sector = $("sector").value;
+    const weights = STAGE_WEIGHTS[stage];
+
+    if (!entries.length) {
+      const scores = {};
+      const deficits = {};
+      DIMENSIONS.forEach((d) => {
+        scores[d.id] = 0;
+        deficits[d.id] = "Waiting for deck input.";
+      });
+      state.lastEval = {
+        empty: true,
+        count: 0,
+        parsedCount: 0,
+        countMismatch: false,
+        completion: 0,
+        first3Pass: false,
+        askSlideNum: null,
+        askBuried: false,
+        autoScores: scores,
+        scores,
+        weights,
+        weighted: 0,
+        verdict: "Awaiting Deck",
+        verdictClass: "revise",
+        deficits,
+        redFlag: "No deck loaded yet.",
+        takeaway: "Drop a file, paste slides separated by \"---\", or click Sample (fictional).",
+        audits: [
+          { name: "Cover Slide", status: "Pending", tone: "warn", body: "State buyer, workflow, and outcome in one sentence." },
+          { name: "Team Slide", status: "Pending", tone: "warn", body: "Show prior outcomes and domain edge scannable in <5s." },
+          { name: "Traction / Metrics", status: "Pending", tone: "warn", body: "Separate revenue and cohort retention from waitlist noise." },
+          { name: "Financials & Unit Economics", status: "Pending", tone: "warn", body: "Show gross margin, CAC payback, net burn, and 18–24m milestones." }
+        ],
+        calibration: `${stage} calibration ready. ${SECTOR_NOTES[sector]}`,
+        slideCards: [],
+        remediation: [
+          "Drop a .pptx or .pdf (or paste slides separated by \"---\") to run triage.",
+          "Check core slide count against Papermark's 9–14 slide window (12 target).",
+          "Put Cover, Team, and Traction in Slides 1–3 before expanding product detail."
+        ]
+      };
+      return;
+    }
+
+    const slides = entries.map((e) => e.text);
+    const manualCount = Number($("slideCount").value);
+    const count = manualCount > 0 ? manualCount : entries.length;
+    const countMismatch = manualCount > 0 && manualCount !== entries.length;
+    const full = slides.join("\n").toLowerCase();
+    const first3 = slides.slice(0, 3).join("\n").toLowerCase();
+    const company = $("startupName").value.trim() || "Unnamed Deck";
+
+    const hasNumbers = (s) => /(\$|₹|€|£|\d+%|\d+x|\b\d+(\.\d+)?[kmb]\b)/i.test(s);
+    const coverText = slides[0] || "";
+    const coverVague = /(reimagining|next-gen|revolutioniz|empowering|future of|ai-powered platform)/i.test(coverText);
+
+    const hasValueProp = coverText.split(/\s+/).length >= 6 && !coverVague;
+    const hasTeamEarly = /(founder|ceo|cto|ex-|built|shipped|years)/i.test(first3);
+    const hasTractionEarly = /(arr|mrr|gmv|revenue|ndr|nrr|pilot|loi|paying|retention)/i.test(first3) && hasNumbers(first3);
+    const first3Pass = hasValueProp && hasTeamEarly && hasTractionEarly;
+
+    let askSlideNum = null;
+    entries.forEach((e) => {
+      if (askSlideNum === null && /(raising|\$\d|₹\d|use of funds|safe|priced equity|post-money|pre-money)/i.test(e.text)) {
+        askSlideNum = e.num;
+      }
+    });
+    const askBuried = askSlideNum !== null && count >= 5 && askSlideNum >= Math.ceil(count * 0.75);
+
+    const teamSlides = slides.filter((s) => /(founder|ceo|cto|coo|team)/i.test(s));
+    const teamProof = teamSlides.some((s) => /(ex-|exit|ipo|acquired|\$\d|patent|phd|\d+\+?\s*yrs|\d+\s*years)/i.test(s));
+
+    const tractionSlides = slides.filter((s) => /(arr|mrr|gmv|revenue|ndr|nrr|churn|pilot|loi|retention)/i.test(s));
+    const vanityOnly = /(waitlist|impressions|downloads|registered users|pipeline)/i.test(full) && !/(arr|mrr|ndr|nrr|gross margin|paid)/i.test(full);
+
+    const finSlides = slides.filter((s) => /(cac|ltv|gross margin|payback|burn|runway|unit economics)/i.test(s));
+    const hasMilestones = /(18|24)\s*month|milestone|series [ab]/i.test(full);
+
+    const autoScores = {
+      hook: clamp(4 + (hasValueProp ? 2 : 0) + (hasTeamEarly ? 2 : 0) + (hasTractionEarly ? 2 : -1) - (coverVague ? 1 : 0), 1, 10),
+      team: clamp(4 + (teamSlides.length ? 2 : -1) + (teamProof ? 3 : 0) + (hasTeamEarly ? 1 : 0), 1, 10),
+      market: clamp(4 + (/(problem|pain)/i.test(full) ? 2 : 0) + (hasNumbers(full) ? 2 : 0) - (/top-down|trillion/i.test(full) ? 1 : 0), 1, 10),
+      traction: clamp(3 + (tractionSlides.length ? 2 : 0) + (hasNumbers(tractionSlides.join(" ")) ? 3 : 0) + (hasTractionEarly ? 1 : -1) - (vanityOnly ? 2 : 0), 1, 10),
+      economics: clamp(2 + (finSlides.length ? 3 : 0) + (hasNumbers(finSlides.join(" ")) ? 3 : 0) + (hasMilestones ? 1 : 0) - (stage.startsWith("Series") && !finSlides.length ? 1 : 0), 1, 10),
+      architecture: clamp(
+        count >= 9 && count <= 14 ? (count === 12 ? 9 : 8) - (askBuried ? 1 : 0) :
+        count < 9 ? 6 :
+        count <= 16 ? 5 :
+        count <= 25 ? 4 : 2,
+        1, 10
+      )
+    };
+
+    const scores = {};
+    DIMENSIONS.forEach((d) => {
+      scores[d.id] = state.manualScores[d.id] ?? autoScores[d.id];
+    });
+
+    const weighted = DIMENSIONS.reduce((sum, d) => sum + scores[d.id] * weights[d.id], 0);
+    const econGatePass = !stage.startsWith("Series") || scores.economics >= 6;
+
+    let verdict = "Pass / Reject";
+    let verdictClass = "pass";
+    if (weighted >= 7.6 && scores.traction >= 6 && econGatePass) {
+      verdict = "Advance to Partner Meeting";
+      verdictClass = "advance";
+    } else if (weighted >= 5.5) {
+      verdict = "Revise & Resubmit";
+      verdictClass = "revise";
+    }
+
+    const deficits = {
+      hook: first3Pass ? "Clear opening sequence." : "Critical Leak: value prop, unfair advantage, or proof missing in Slides 1–3.",
+      team: teamProof ? "Pedigree visible; cut bio prose." : "Generic titles; state prior outcomes and domain edge in <5s.",
+      market: /tam/i.test(full) ? "Anchor on buyer budget, not top-down TAM." : "Quantify status-quo cost per account.",
+      traction: vanityOnly ? "Vanity metrics without paid retention." : (tractionSlides.length ? "Separate cohort retention from gross additions." : "No verifiable momentum slide."),
+      economics: finSlides.length ? "Tie burn to 18–24 month de-risking milestones." : "Missing margins, CAC/LTV, burn, and milestone map.",
+      architecture: count > 14
+        ? `Over 12-slide ceiling (${count} slides); severe drop-off.`
+        : (askBuried ? `Ask on Slide ${askSlideNum} of ${count} (drop-off zone).` : "Within 9–14 slide window.")
+    };
+
+    let redFlag = "Narrative lacks falsifiable metrics.";
+    if (stage.startsWith("Series") && !finSlides.length) {
+      redFlag = "No unit economics, gross margin, or burn-to-milestone math. Series A+ partners kill this in minute 1.";
+    } else if (!hasTractionEarly) {
+      redFlag = "Critical Leak: traction/validation delayed past Slide 3. Investors decide stay/kill before seeing proof.";
+    } else if (count > 16) {
+      redFlag = `${count} slides destroys completion (~${estCompletionRate(count)}%). High-dwell slides get skipped.`;
+    } else if (askBuried) {
+      redFlag = `Ask sits on Slide ${askSlideNum} of ${count}, deep in the drop-off zone.`;
+    }
+
+    const takeaway = `${company} (${stage}, ${sector}): ${coverText.slice(0, 150)}${coverText.length > 150 ? "..." : ""}`;
+
+    const audits = [
+      {
+        name: "Cover Slide",
+        status: hasValueProp ? "Pass" : "Fix",
+        tone: hasValueProp ? "good" : "bad",
+        body: coverVague
+          ? "Slogan detected. State buyer, job done, and category in one concrete sentence."
+          : "Check 3-second comprehension: buyer + workflow + outcome, zero adjectives."
+      },
+      {
+        name: "Team Slide",
+        status: teamProof ? "Pass" : "Fix",
+        tone: teamProof ? "good" : "warn",
+        body: teamProof
+          ? "Keep 1 proof line per founder (exit, scale, domain edge). Delete bio paragraphs."
+          : "Highest-dwell slide wasted without founder-market fit proof scannable in <5s."
+      },
+      {
+        name: "Traction / Metrics",
+        status: tractionSlides.length && !vanityOnly ? "Pass" : "Fix",
+        tone: tractionSlides.length && !vanityOnly ? "good" : "bad",
+        body: vanityOnly
+          ? "Strip waitlist/impressions. Show net revenue, retention cohorts, conversion, and payback."
+          : (tractionSlides.length ? "Show timeframe, denominator, and cohort retention alongside headline growth." : "Add hard signal: ARR, NDR, pilot-to-paid conversion, signed LOIs.")
+      },
+      {
+        name: "Financials & Unit Economics",
+        status: finSlides.length ? "Partial" : "Missing",
+        tone: finSlides.length ? "warn" : "bad",
+        body: finSlides.length
+          ? "Verify gross margin, CAC payback, monthly net burn, and 18–24 month milestone triggers."
+          : "60% of decks omit this despite high dwell (Papermark). Add margin, CAC/LTV, burn, and 18–24m map."
+      }
+    ];
+
+    const stageNote = (stage === "Pre-Seed" || stage === "Seed")
+      ? `${stage}: Team credibility and problem pull dominate.`
+      : (stage === "Pre-Series A"
+        ? "Pre-Series A: Bridge expectations — prove repeatable paid pull now and show credible margin/burn math before Series A."
+        : `${stage}: Traction + Unit Economics carry ${Math.round((weights.traction + weights.economics) * 100)}% of score.`);
+
+    const slideCards = entries.map((entry, idx) => {
+      const words = entry.text.split(/\s+/).length;
+      const type = classifySlide(entry.text, idx, entries.length);
+      const flaws = [];
+      if (words > 65) flaws.push(`${words} words — dense prose gets skipped.`);
+      if (!hasNumbers(entry.text) && ["Traction", "Financials & Unit Economics", "Market", "Ask & Use of Funds"].includes(type)) {
+        flaws.push("No numbers on a quantitative slide.");
+      }
+      if (entry.num > 3 && type === "Traction" && !hasTractionEarly) {
+        flaws.push("Proof arrives after Slide 3.");
+      }
+      if (!flaws.length) flaws.push("Low friction; verify single takeaway headline.");
+
+      const opt = words > 65
+        ? "Cut to 1 claim headline + <=3 quantified bullets (<=35 words total)."
+        : "Lead with metric or verdict in headline; move explanation to speaker notes.";
+      return { num: entry.num, type, words, flaw: flaws.join(" "), opt };
+    });
+
+    const cutCandidates = slideCards
+      .filter((c) => c.type === "Narrative" || c.type === "Product" || c.words > 80)
+      .slice(0, 4)
+      .map((c) => `Slide ${c.num} (${c.type}, ${c.words}w)`);
+
+    const arrTok = firstMatch(full, /(?:\$|₹|€)\s?\d+(?:\.\d+)?\s?[kmb]?\s?(?:arr|mrr)/i, "[ARR]");
+    const ndrTok = firstMatch(full, /\d+(?:\.\d+)?%\s?(?:ndr|nrr)/i, "[NDR%]");
+    const gmTok = firstMatch(full, /\d+(?:\.\d+)?%\s?gross margin/i, "[GM%]");
+    const burnTok = firstMatch(full, /(?:\$|₹|€)\s?\d+(?:\.\d+)?\s?[kmb]?\s?(?:monthly\s+)?(?:net\s+)?burn/i, "[monthly burn]");
+
+    const remediation = [
+      `Structural Re-ordering (12 slides max): 1 Cover + Round Tag -> 2 Team -> 3 Traction -> 4 Problem -> 5 Solution -> 6 Distribution -> 7 Unit Economics -> 8 Competition -> 9 Market Bottom-Up -> 10 Roadmap -> 11 Ask & 18–24m Milestones -> 12 Risk/Moat.`,
+      `Slides to Cut / Move to Data Room: ${cutCandidates.length ? cutCandidates.join(", ") : "Trim any slide above 12"}. Move multi-screen product tours, top-down TAM, and 5-year spreadsheets out of the core deck.`,
+      `Rewrite pattern for ${company}: replace category adjectives with buyer, workflow delta, and observed tokens (${arrTok}, ${ndrTok}, ${gmTok}, ${burnTok}). Fill bracketed gaps before sending.`
+    ];
+
+    state.lastEval = {
+      empty: false,
+      count,
+      parsedCount: entries.length,
+      countMismatch,
+      completion: estCompletionRate(count),
+      first3Pass,
+      askSlideNum,
+      askBuried,
+      autoScores,
+      scores,
+      weights,
+      weighted,
+      verdict,
+      verdictClass,
+      deficits,
+      redFlag,
+      takeaway,
+      audits,
+      calibration: `${stageNote} ${SECTOR_NOTES[sector]}`,
+      slideCards,
+      remediation
+    };
+  }
+
+  function updateOptionNotes() {
+    const stage = $("stage").value;
+    const sector = $("sector").value;
+    const w = STAGE_WEIGHTS[stage];
+    const gate = stage.startsWith("Series") ? " · Advance needs Econ >=6" : " · No Econ >=6 floor";
+    $("stageWeightsNote").textContent =
+      `Weights — Hook ${Math.round(w.hook * 100)}%, Team ${Math.round(w.team * 100)}%, Market ${Math.round(w.market * 100)}%, Traction ${Math.round(w.traction * 100)}%, Econ ${Math.round(w.economics * 100)}%, Arch ${Math.round(w.architecture * 100)}%${gate}.`;
+    $("sectorImpactNote").textContent = `Calibration copy only (no math change): ${SECTOR_NOTES[sector]}`;
+
+    const parsed = parseSlides($("deckText").value).length;
+    const manual = Number($("slideCount").value);
+    const activeCount = manual > 0 ? manual : parsed;
+    if (!activeCount) {
+      $("slideCountImpactNote").textContent = "Auto counts text blocks. Override when PDF/DOCX splits slides. Sweet spot: 9–14 (12 target).";
+      return;
+    }
+    const buriedAt = activeCount >= 5 ? ` Ask flags buried at Slide >=${Math.ceil(activeCount * 0.75)}.` : "";
+    $("slideCountImpactNote").textContent =
+      `${manual > 0 ? "Manual override" : "Auto"}: ${activeCount} slides -> ~${estCompletionRate(activeCount)}% est. completion.${buriedAt}`;
+  }
+
+  function render() {
+    updateOptionNotes();
+    const ev = state.lastEval;
+    if (!ev) return;
+
+    const company = $("startupName").value.trim() || "Unnamed Deck";
+    const terms = $("roundTerms").value.trim() || "Terms unspecified";
+    const mismatchNote = ev.countMismatch ? ` | Note: ${ev.parsedCount} text blocks vs ${ev.count} declared slides` : "";
+    $("contextLine").textContent =
+      `${company} | ${$("stage").value} | ${$("sector").value} | ${$("region").value} | ${terms} | Reviewer: ${$("reviewer").value} | Source: ${state.sourceLabel}${mismatchNote} | Benchmarks: Papermark`;
+
+    const vv = $("verdictValue");
+    vv.textContent = ev.verdict;
+    vv.className = "verdict-value " + ev.verdictClass;
+    $("weightedScore").textContent = ev.weighted.toFixed(1);
+
+    const kSlides = $("kpiSlides");
+    kSlides.textContent = ev.count ? `${ev.count} (target 9–14)` : "—";
+    kSlides.className = "v " + (!ev.count ? "" : (ev.count >= 9 && ev.count <= 14 ? "ok" : (ev.count > 16 ? "flag" : "warn")));
+
+    const kComp = $("kpiCompletion");
+    kComp.textContent = ev.count ? `~${ev.completion}%` : "—";
+    kComp.className = "v " + (!ev.count ? "" : (ev.completion >= 50 ? "ok" : (ev.completion < 40 ? "flag" : "warn")));
+
+    const kF3 = $("kpiFirst3");
+    kF3.textContent = ev.empty ? "—" : (ev.first3Pass ? "Pass" : "Critical Leak");
+    kF3.className = "v " + (ev.empty ? "" : (ev.first3Pass ? "ok" : "flag"));
+
+    const kAsk = $("kpiAsk");
+    kAsk.textContent = ev.empty ? "—" : (ev.askSlideNum === null ? "Missing" : `Slide ${ev.askSlideNum}${ev.askBuried ? " (Buried)" : ""}`);
+    kAsk.className = "v " + (ev.empty ? "" : (ev.askSlideNum !== null && !ev.askBuried ? "ok" : "flag"));
+
+    $("tenSecTakeaway").textContent = ev.takeaway;
+    $("redFlag").textContent = ev.redFlag;
+
+    const tbody = $("scorecardBody");
+    tbody.innerHTML = "";
+    DIMENSIONS.forEach((d) => {
+      const tr = document.createElement("tr");
+      const val = ev.scores[d.id];
+      const wPct = Math.round(ev.weights[d.id] * 100);
+      const overridden = !ev.empty && state.manualScores[d.id] !== undefined && state.manualScores[d.id] !== ev.autoScores[d.id];
+      tr.innerHTML = `
+        <td data-label="Dimension"><strong>${escapeHtml(d.label)}</strong></td>
+        <td data-label="Score">
+          <div class="score-ctrl">
+            <input type="range" min="1" max="10" step="1" value="${ev.empty ? 5 : val}" data-dim="${d.id}" aria-label="${escapeHtml(d.label)} score" ${ev.empty ? "disabled" : ""}>
+            <span class="score-pill">${ev.empty ? "—" : val}</span>
+          </div>
+          ${overridden ? `<span class="override-note">Overridden (auto ${ev.autoScores[d.id]})</span>` : ""}
+        </td>
+        <td data-label="Weight">${wPct}%</td>
+        <td data-label="Benchmark" class="muted">${escapeHtml(d.bench)}</td>
+        <td data-label="Critical Deficit">${escapeHtml(ev.deficits[d.id])}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll('input[type="range"]').forEach((inp) => {
+      inp.addEventListener("input", (e) => {
+        const dim = e.target.getAttribute("data-dim");
+        state.manualScores[dim] = Number(e.target.value);
+        evaluateDeck();
+        render();
+      });
+    });
+
+    $("auditGrid").innerHTML = ev.audits.map((a) => `
+      <div class="audit-box">
+        <div class="title">
+          <span>${escapeHtml(a.name)}</span>
+          <span class="tag ${a.tone}">${escapeHtml(a.status)}</span>
+        </div>
+        <div class="muted" style="font-size:12px;">${escapeHtml(a.body)}</div>
+      </div>
+    `).join("");
+
+    $("calibrationBox").textContent = ev.calibration;
+
+    $("slideDissection").innerHTML = ev.slideCards.length
+      ? ev.slideCards.map((c) => `
+          <div class="slide-item">
+            <div class="slide-head">
+              <span>Slide ${c.num} — ${escapeHtml(c.type)}</span>
+              <span class="muted">${c.words} words</span>
+            </div>
+            <div class="slide-detail"><strong>Current Flaw:</strong> ${escapeHtml(c.flaw)}</div>
+            <div class="slide-detail"><strong>Dwell-Time Optimization:</strong> ${escapeHtml(c.opt)}</div>
+          </div>
+        `).join("")
+      : "No slides parsed.";
+
+    $("remediationList").innerHTML = ev.remediation.map((r) => `<li>${escapeHtml(r)}</li>`).join("");
+  }
+
+  function runEvaluation() {
+    evaluateDeck();
+    render();
+  }
+
+  function buildFounderBrief() {
+    const ev = state.lastEval;
+    const company = $("startupName").value.trim() || "Unnamed Deck";
+    return [
+      `${company} (${$("stage").value}, ${$("sector").value}) — ${ev.verdict} (${ev.weighted.toFixed(1)}/10)`,
+      `Slides: ${ev.count} (~${ev.completion}% est. completion) | First 3: ${ev.first3Pass ? "Pass" : "Leak"} | Ask: ${ev.askSlideNum === null ? "Missing" : "Slide " + ev.askSlideNum}`,
+      `Red flag: ${ev.redFlag}`,
+      `1) ${ev.remediation[0]}`,
+      `2) ${ev.remediation[1]}`,
+      `3) ${ev.remediation[2]}`,
+      `Triage: Surya, Apex Pragmatika (https://www.apexpragmatika.com/?utm_source=pitch-deck-calculator&utm_medium=brief&utm_campaign=apex-pragmatika&utm_content=founder-brief) | Benchmarks: Papermark`
+    ].join("\n");
+  }
+
+  function legacyCopyText(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyFounderBrief() {
+    if (!state.lastEval || state.lastEval.empty) {
+      setStatus("Load a deck, paste slides, or click Sample (fictional) before copying a brief.", "warn");
+      return;
+    }
+    const brief = buildFounderBrief();
+    if (legacyCopyText(brief)) {
+      setStatus("Copied founder brief to clipboard.");
+      return;
+    }
+    setStatus(`Copy manually:\n${brief}`, "warn");
+  }
+
+  function loadSample() {
+    state.manualScores = {};
+    state.sourceLabel = "Fictional sample";
+    $("startupName").value = "Fictional Example Co.";
+    $("stage").value = "Pre-Series A";
+    $("sector").value = "B2B FinTech";
+    $("region").value = "India / South Asia";
+    $("roundTerms").value = "$2.5M bridge";
+    $("slideCount").value = 8;
+    $("deckText").value = [
+      "Slide 1: Fictional Example Co. — Reimagining next-gen treasury workflows for CFOs",
+      "Slide 2: Problem — Finance teams reconcile bank portals in spreadsheets, losing 9 days per month.",
+      "Slide 3: Product — Unified cash visibility, maker-checker approvals, ERP sync, alerts, permissions, and audit trails across multi-entity subsidiaries with role-based controls and custom webhooks so controllers do not chase statements across regional banks at month end.",
+      "Slide 4: Team — Ex-payments lead (7 years), ex-accounting architect; shipped bank rails.",
+      "Slide 5: Traction — $620k ARR, 16 paid accounts, 118% NDR, 4.1% annual logo churn.",
+      "Slide 6: Market — $48B global treasury TAM.",
+      "Slide 7: Financials & Unit Economics — 74% gross margin, $15k CAC, 13-month payback, $85k monthly net burn.",
+      "Slide 8: Raising $2.5M for 20 months runway to reach $1.8M ARR."
+    ].join("\n---\n");
+    setStatus("Loaded fictional sample (8 slides). Replace with your own deck before exporting.");
+    runEvaluation();
+  }
+
+  function initBlank() {
+    state.manualScores = {};
+    state.sourceLabel = "No deck loaded";
+    setStatus("Ready. Drop a file, paste slides separated by \"---\", or click Sample (fictional).");
+    runEvaluation();
+  }
+
+  const dz = $("dropzone");
+  dz.addEventListener("click", () => $("fileInput").click());
+  dz.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      $("fileInput").click();
+    }
+  });
+  dz.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dz.classList.add("dragover");
+  });
+  dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+  dz.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dz.classList.remove("dragover");
+    handleFile(e.dataTransfer.files[0]);
+  });
+
+  $("fileInput").addEventListener("change", (e) => handleFile(e.target.files[0]));
+  $("deckUrl").addEventListener("input", updateUrlHint);
+  $("fetchUrlBtn").addEventListener("click", inspectUrl);
+  $("evalBtn").addEventListener("click", runEvaluation);
+  $("copyBriefBtn").addEventListener("click", copyFounderBrief);
+  $("resetOverridesBtn").addEventListener("click", () => {
+    state.manualScores = {};
+    runEvaluation();
+    setStatus("Cleared manual slider overrides.");
+  });
+  $("sampleBtn").addEventListener("click", loadSample);
+  $("clearBtn").addEventListener("click", () => {
+    state.manualScores = {};
+    state.sourceLabel = "No deck loaded";
+    $("startupName").value = "";
+    $("deckUrl").value = "";
+    $("slideCount").value = "";
+    $("roundTerms").value = "";
+    $("deckText").value = "";
+    updateUrlHint();
+    setStatus("Cleared.");
+    runEvaluation();
+  });
+  $("pdfBtn").addEventListener("click", () => {
+    if (!state.lastEval || state.lastEval.empty) {
+      setStatus("Load a deck, paste slides, or click Sample (fictional) before exporting PDF.", "warn");
+      return;
+    }
+    window.print();
+  });
+
+  $("deckText").addEventListener("input", () => {
+    clearTimeout(state.debounceId);
+    state.debounceId = setTimeout(() => {
+      if (state.sourceLabel === "No deck loaded" && $("deckText").value.trim()) {
+        state.sourceLabel = "Pasted text";
+      }
+      runEvaluation();
+    }, 350);
+  });
+
+  ["stage", "sector", "region", "reviewer", "slideCount", "startupName", "roundTerms"].forEach((id) => {
+    $(id).addEventListener("change", runEvaluation);
+  });
+
+  window.addEventListener("error", (e) => {
+    setStatus(`Runtime error: ${e.message || "check script state."}`, "bad");
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBlank);
+  } else {
+    initBlank();
+  }
+})();
+</script>
+
+  <div id="dpdpBar" class="dpdp-bar hidden" role="region" aria-label="Privacy Consent">
+    <span style="font-size: 0.8rem; color: var(--text-body);">
+      <strong>DPDP Act 2023 Notice:</strong> Analytics remain disabled until you opt in.
+    </span>
+    <div style="display: flex; gap: 8px;">
+      <button type="button" id="dpdpAcceptBtn" class="btn-cta-primary" style="min-height: 36px; padding: 5px 12px; font-size: 0.78rem;">Accept Analytics</button>
+      <button type="button" id="dpdpDeclineBtn" class="btn-outline" style="min-height: 36px; padding: 5px 12px; font-size: 0.74rem;">Essential Only</button>
+    </div>
+  </div>
+</body>
+</html>

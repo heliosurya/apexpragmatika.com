@@ -1,0 +1,17 @@
+{
+  "name": "Apex Pragmatika",
+  "short_name": "Apex Pragmatika",
+  "description": "Fractional CMO services, free marketing tools, and insights from Surya Narayanan.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0E11",
+  "theme_color": "#6D28D9",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

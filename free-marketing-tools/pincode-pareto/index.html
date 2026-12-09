@@ -221,6 +221,48 @@
   ]
 }
 </script>
+<link rel="manifest" href="/manifest.json">
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Pincode Pareto Calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A free tool for analyzing geographic concentration of customers or revenue by pincode. It uses Pareto logic to identify the top pincodes driving the majority of your business."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your pincode-level data (customer counts or revenue per pincode). The calculator computes concentration and Pareto rankings locally."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All computation happens in your browser. Zero data leaves your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why use pincode analysis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To identify geographic concentration, target high-density markets, and allocate marketing spend where the marginal return is highest."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 <div id="toastMsg" class="toast-msg" role="status">✓ Updated</div>
@@ -268,7 +310,7 @@
       <div class="container mobile-drawer-grid">
         <a href="/" class="route-link">01 · / (Home Overview)</a>
         <a href="/fractional-cmo-services/" class="route-link">02 · /fractional-cmo-services/ (SMEs &amp; Entrepreneurs)</a>
-        <a href="/free-marketing-tools/" class="route-link active" aria-current="page">03 · /free-marketing-tools/ (5 Zero-Default Calculators)</a>
+        <a href="/free-marketing-tools/" class="route-link active" aria-current="page">03 · /free-marketing-tools/ (7 Zero-Default Tools)</a>
         <a href="/corporate-training-startup-workshops/" class="route-link">04 · /corporate-training-startup-workshops/ (CHROs, Deans &amp; Incubators)</a>
         <a href="/insights/" class="route-link">05 · /insights/ (Substack Dispatch &amp; Essays)</a>
         <a href="/#about" class="route-link">06 · About Surya Narayanan (Pedigree)</a>
@@ -320,7 +362,26 @@
                 </div>
               </div>
             </div>
-          </div><p style="margin-top:28px;"><a class="btn-cta-primary cto-link" data-cto="pincode_pareto_cta" target="_blank" rel="noopener noreferrer" href="https://cal.com/surya-narayanan-vrchasv/30min?utm_source=www.apexpragmatika.com&amp;utm_medium=website&amp;utm_content=free_marketing_tools__pincode_pareto_cta">Book a free 30-min owner diagnostic →</a></p></div></main>
+          </div>
+    <div class="edu-content" style="max-width:820px;margin:32px auto 0;text-align:left;">
+      <h2 style="margin-top:0;">This calculator analyzes pincode-level data using Pareto logic to identify geographic concentration. Enter customer counts or revenue per pincode — the tool computes concentration and Pareto rankings locally.</h2>
+      <h2 style="margin-top:32px;">What is Pincode Pareto Analysis?</h2>
+                <p><strong>Pincode Pareto analysis</strong> examines how your customers or revenue are distributed across geographic pincodes. Using the Pareto principle (80/20 rule), it identifies the top pincodes that drive the majority of your business.</p>
+                <p>This helps you spot geographic concentration, prioritize high-density markets, and allocate marketing spend where the marginal return is highest.</p>
+            <h2 style="margin-top:32px;">How to Use This Calculator</h2>
+                <ol>
+                    <li>Enter your pincode-level data (customer counts or revenue per pincode).</li>
+                    <li>The calculator computes concentration metrics and Pareto rankings locally.</li>
+                    <li>Use the results to identify top pincodes and geographic gaps.</li>
+                </ol>
+                <p>Use the <strong>+ Load Dummy Numbers</strong> button to see a worked example.</p>
+            <h2 style="margin-top:32px;">Interpreting Your Results</h2>
+                <p>Look at the top pincodes by customer count or revenue. If a small number of pincodes drive most of your business, you have geographic concentration — which can be a strength (efficient targeting) or a risk (dependency on local conditions). Use the Pareto view to decide where to expand or concentrate spend.</p>
+            
+      <h2 style="margin-top:32px;">Frequently Asked Questions</h2>
+      <h3 style="margin-top:20px;">Why use pincode analysis?</h3><p style="color:var(--text-muted);">To identify geographic concentration, target high-density markets, and allocate marketing spend where the marginal return is highest.</p><h3 style="margin-top:20px;">What data do I need?</h3><p style="color:var(--text-muted);">Pincode-level customer counts or revenue. You can enter multiple pincodes.</p><h3 style="margin-top:20px;">Is my data uploaded?</h3><p style="color:var(--text-muted);">No. All computation happens in your browser. Zero data leaves your device.</p>
+    </div>
+<p style="margin-top:28px;"><a class="btn-cta-primary cto-link" data-cto="pincode_pareto_cta" target="_blank" rel="noopener noreferrer" href="https://cal.com/surya-narayanan-vrchasv/30min?utm_source=www.apexpragmatika.com&amp;utm_medium=website&amp;utm_content=free_marketing_tools__pincode_pareto_cta">Book a free 30-min owner diagnostic →</a></p></div></main>
 <footer class="site-footer">
     <div class="container">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
@@ -330,9 +391,13 @@
           <a href="/fractional-cmo-services/" class="footer-link-btn">Fractional CMO</a>
           <a href="/corporate-training-startup-workshops/" class="footer-link-btn">Workshops</a>
           <a href="https://www.linkedin.com/in/nsuryanarayanan/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">LinkedIn ↗</a>
-          <button type="button" class="footer-link-btn" id="reopenConsentBtn">Cookie Preferences<a href="mailto:surya@apexpragmatika.com" class="footer-cta-link" data-cto="footer_link">
-            Book a call →</a>
-          <a href="mailto:surya@apexpragmatika.com" class="footer-cta-link"><span style="color: var(--accent); font-weight: 600;">surya@apexpragmatika.com</span></a></button>
+          <button type="button" class="footer-link-btn" id="reopenConsentBtn">Cookie Preferences</button>
+          <a href="mailto:surya@apexpragmatika.com" class="footer-cta-link" data-cto="footer_link">
+            Book a call →
+          </a>
+          <a href="mailto:surya@apexpragmatika.com" class="footer-cta-link">
+            Email
+          </a>
           <a href="https://cal.com/surya-narayanan-vrchasv/30min" target="_blank" rel="noopener noreferrer" class="footer-cta-link cto-link" data-cto="footer_link">
             Book a free call →
           </a>

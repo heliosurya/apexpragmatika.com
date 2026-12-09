@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /search
+Disallow: /cart
+Disallow: /checkout
+
+Sitemap: https://www.apexpragmatika.com/sitemap.xml
